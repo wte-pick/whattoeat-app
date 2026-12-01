@@ -30,31 +30,43 @@ import com.composables.icons.materialicons.filled.Light_mode
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.settings_theme_description
+import whattoeat.shared.generated.resources.settings_theme_title
+import whattoeat.shared.generated.resources.settings_theme_dark_description
+import whattoeat.shared.generated.resources.settings_theme_dark_title
+import whattoeat.shared.generated.resources.settings_theme_light_description
+import whattoeat.shared.generated.resources.settings_theme_light_title
+import whattoeat.shared.generated.resources.settings_theme_system_description
+import whattoeat.shared.generated.resources.settings_theme_system_title
+
 
 private data class ThemeModeOption(
     val mode: ThemeMode,
-    val title: String,
-    val description: String,
+    val title: StringResource,
+    val description: StringResource,
     val icon: ImageVector
 )
 
 private val themeModeOptions = listOf(
     ThemeModeOption(
         mode = ThemeMode.System,
-        title = "跟随系统",
-        description = "根据设备外观自动切换",
+        title = Res.string.settings_theme_system_title,
+        description = Res.string.settings_theme_system_description,
         icon = MaterialIcons.Filled.Brightness_auto
     ),
     ThemeModeOption(
         mode = ThemeMode.Light,
-        title = "浅色模式",
-        description = "始终使用浅色主题",
+        title = Res.string.settings_theme_light_title,
+        description = Res.string.settings_theme_light_description,
         icon = MaterialIcons.Filled.Light_mode
     ),
     ThemeModeOption(
         mode = ThemeMode.Dark,
-        title = "深色模式",
-        description = "始终使用深色主题",
+        title = Res.string.settings_theme_dark_title,
+        description = Res.string.settings_theme_dark_description,
         icon = MaterialIcons.Filled.Dark_mode
     )
 )
@@ -75,11 +87,11 @@ internal fun ThemeModeSettings(
 
     WtePaperCard(modifier = modifier){
         Text(
-            text = "主题设置",
+            text = stringResource(Res.string.settings_theme_title),
             style = MaterialTheme.typography.titleMedium
         )
         Text(
-            text = "选择 What To Eat 的主题模式",
+            text = stringResource(Res.string.settings_theme_description),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodyLarge
         )
@@ -152,11 +164,11 @@ private fun ThemeModeOptionRow(
                     .padding(horizontal = 12.dp)
             ) {
                 Text(
-                    text = option.title,
+                    text = stringResource(option.title),
                     style = MaterialTheme.typography.titleSmall
                 )
                 Text(
-                    text = option.description,
+                    text = stringResource(option.description),
                     color = LocalContentColor.current.copy(alpha = 0.72f),
                     style = MaterialTheme.typography.bodyLarge
                 )
