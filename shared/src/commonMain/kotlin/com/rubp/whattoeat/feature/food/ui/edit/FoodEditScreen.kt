@@ -42,6 +42,22 @@ import com.rubp.whattoeat.feature.food.domain.exception.NoClipboardTableDataExce
 import com.rubp.whattoeat.feature.food.model.FoodDataState
 import com.rubp.whattoeat.feature.food.model.FoodSelectionState
 import com.rubp.whattoeat.feature.food.viewmodel.FoodViewModel
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.common_save
+import whattoeat.shared.generated.resources.common_error
+import whattoeat.shared.generated.resources.food_edit_add_dish
+import whattoeat.shared.generated.resources.food_edit_delete_table
+import whattoeat.shared.generated.resources.food_edit_export_table
+import whattoeat.shared.generated.resources.food_edit_help
+import whattoeat.shared.generated.resources.food_edit_import_table
+import whattoeat.shared.generated.resources.food_edit_new_table
+import whattoeat.shared.generated.resources.food_edit_rename_table
+import whattoeat.shared.generated.resources.food_edit_title
+import whattoeat.shared.generated.resources.food_edit_msg_imported
+import whattoeat.shared.generated.resources.food_edit_msg_exported
+import whattoeat.shared.generated.resources.food_edit_msg_table_deleted
+import whattoeat.shared.generated.resources.common_delete
 
 @Composable
 fun FoodEditScreen(
@@ -50,6 +66,18 @@ fun FoodEditScreen(
     modifier: Modifier = Modifier,
     onReturnToFoodChoose: () -> Unit
 ) {
+    val importedMessage = stringResource(
+        Res.string.food_edit_msg_imported
+    )
+    val exportedMessage = stringResource(
+        Res.string.food_edit_msg_exported
+    )
+    val tableDeletedMessage = stringResource(
+        Res.string.food_edit_msg_table_deleted
+    )
+    val foodDeletedMessage = stringResource(
+        Res.string.common_delete
+    )
     val state by foodViewModel.foodDataStateFlow.collectAsState()
     val feedback = LocalUiFeedback.current
     val scope = rememberCoroutineScope()
@@ -71,7 +99,9 @@ fun FoodEditScreen(
         onReturnToFoodChoose = onReturnToFoodChoose,
         onTableSelected = foodViewModel::switchTable,
         onRenameTable = { newName -> foodViewModel.renameTable(newName) },
-        onDeleteTable = { foodViewModel.deleteTable() },
+        onDeleteTable = {
+            foodViewModel.deleteTable(tableDeletedMessage)
+        },
         onCreateTable = foodViewModel::createTable,
         onImportTable = {
             runner.launch(
@@ -79,18 +109,30 @@ fun FoodEditScreen(
             ) {
                 val input = clipboard.getPlainText()
                     ?: throw NoClipboardTableDataException()
-                foodViewModel.importTable(input)
+                foodViewModel.importTable(
+                    json = input,
+                    successMessage = importedMessage
+                )
+
             }
         },
         onExportTable = {
-            foodViewModel.exportTable { json ->
-                clipboard.setPlainText(json)
-            }
+            foodViewModel.exportTable(
+                successMessage = exportedMessage,
+                onExport = { json ->
+                    clipboard.setPlainText(json)
+                }
+            )
         },
         onAddFood = {
             foodViewModel.insertFood(Food(name = "", weight = 1, marked = true))
         },
-        onDeleteFood = { food -> foodViewModel.deleteFoodById(food.id) },
+        onDeleteFood = {
+            foodViewModel.deleteFoodById(
+                id = it.id,
+                successMessage = foodDeletedMessage
+            )
+        },
         onClickStar = { food -> foodViewModel.updateMarked(food.id, !food.marked) },
         onInputName = { food, name -> foodViewModel.updateName(food.id, name) },
         onInputWeight = { food, weight -> foodViewModel.updateWeight(food.id, weight) }
@@ -131,20 +173,20 @@ private fun FoodEditContent(
     Scaffold(
         modifier = modifier,
         topBar = {
-            WteTopBar(onReturnToFoodChoose, "编辑清单"){ closeMenu ->
+            WteTopBar(onReturnToFoodChoose, stringResource(Res. string.food_edit_title)){ closeMenu ->
                 if (!isError) {
-                    MenuButton("新建表格"){ closeMenu(); editDialogState = EditDialogState.CreateTable }
+                    MenuButton(stringResource(Res.string.food_edit_new_table)){ closeMenu(); editDialogState = EditDialogState.CreateTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("重命名表格"){ closeMenu(); editDialogState = EditDialogState.RenameTable }
+                    MenuButton(stringResource(Res.string.food_edit_rename_table)){ closeMenu(); editDialogState = EditDialogState.RenameTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("删除表格"){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
+                    MenuButton(stringResource(Res.string.food_edit_delete_table)){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("导入表格"){ closeMenu(); onImportTable() }
+                    MenuButton(stringResource(Res.string.food_edit_import_table)){ closeMenu(); onImportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("导出表格"){ closeMenu(); onExportTable() }
+                    MenuButton(stringResource(Res.string.food_edit_export_table)){ closeMenu(); onExportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
                 }
-                MenuButton("帮助"){ closeMenu(); editDialogState = EditDialogState.Help }
+                MenuButton(stringResource(Res.string.food_edit_help)){ closeMenu(); editDialogState = EditDialogState.Help }
             }
         },
     ) { paddingValues ->
@@ -155,7 +197,7 @@ private fun FoodEditContent(
         ) {
             if (isError) {
                 WteErrorPanel(
-                    message = "TAT，遇到了一点错误...",
+                    message = stringResource(Res.string.common_error),
                     modifier = Modifier.align(Alignment.Center),
                     retry = retry
                 )
@@ -210,13 +252,13 @@ private fun FoodEditContent(
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                 ){
                     WtePrimaryButton(
-                        text = "添加新菜品",
+                        text = stringResource(Res.string.food_edit_add_dish),
                         modifier = Modifier
                             .weight(2f)
                             .height(48.dp)
                     ) { onAddFood() }
                     WteSecondaryButton(
-                        text = "保存",
+                        text = stringResource(Res.string.common_save),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)

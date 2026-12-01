@@ -40,6 +40,23 @@ import com.rubp.whattoeat.feature.food.data.entity.FoodTable
 import com.rubp.whattoeat.feature.food.model.FoodDataState
 import com.rubp.whattoeat.feature.food.model.FoodSelectionState
 import com.rubp.whattoeat.feature.food.viewmodel.FoodViewModel
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.common_error
+import whattoeat.shared.generated.resources.eat_clear
+import whattoeat.shared.generated.resources.eat_edit
+import whattoeat.shared.generated.resources.eat_empty
+import whattoeat.shared.generated.resources.eat_ignore
+import whattoeat.shared.generated.resources.eat_placeholder
+import whattoeat.shared.generated.resources.eat_query
+import whattoeat.shared.generated.resources.eat_restore_all
+import whattoeat.shared.generated.resources.eat_title
+import whattoeat.shared.generated.resources.eat_loading
+import whattoeat.shared.generated.resources.eat_load_error
+import whattoeat.shared.generated.resources.eat_no_table
+import whattoeat.shared.generated.resources.eat_msg_ignored
+import whattoeat.shared.generated.resources.eat_msg_restored
+import whattoeat.shared.generated.resources.eat_msg_cleared
 
 @Composable
 fun FoodChooseScreen(
@@ -47,6 +64,15 @@ fun FoodChooseScreen(
     onNavigateToFoodEdit: () -> Unit,
     onReturnToHome: () -> Unit
 ) {
+    val clearedMessage = stringResource(
+        Res.string.eat_msg_cleared
+    )
+    val ignoredMessage = stringResource(
+        Res.string.eat_msg_ignored
+    )
+    val restoredMessage = stringResource(
+        Res.string.eat_msg_restored
+    )
     val state by foodViewModel.foodDataStateFlow.collectAsState()
 
     FoodChooseContent(
@@ -56,9 +82,15 @@ fun FoodChooseScreen(
         onReturnToHome = onReturnToHome,
         onTableSelected = { foodViewModel.switchTable(it) },
         onClickRandomFood = { foodViewModel.chosenRandomFood() },
-        onClickClear = foodViewModel::clearSelection,
-        onClickIgnore = foodViewModel::ignoreChosenFood,
-        onClickClearIgnore = foodViewModel::recoverAll
+        onClickClear = {
+            foodViewModel.clearSelection(clearedMessage)
+        },
+        onClickIgnore = {
+            foodViewModel.ignoreChosenFood(ignoredMessage)
+        },
+        onClickClearIgnore = {
+            foodViewModel.recoverAll(restoredMessage)
+        }
     )
 }
 
@@ -75,7 +107,7 @@ private fun FoodChooseContent(
     onClickClearIgnore: () -> Unit
 ) {
     Scaffold(
-        topBar = { WteTopBar(onReturnToHome, "选择食物") },
+        topBar = { WteTopBar(onReturnToHome, stringResource(Res.string.eat_title)) },
     ) { paddingValues ->
 
         val tables = when (state) {
@@ -86,13 +118,13 @@ private fun FoodChooseContent(
         }
         val currentTable = (state as? FoodDataState.Selected)?.currentTable
         val resultMessage: String = when (state) {
-            FoodDataState.Loading -> "正在读取清单…"
-            is FoodDataState.Error -> "清单加载失败，请稍后重试"
-            is FoodDataState.NoTableSelected -> "请先选择一个表格"
+            FoodDataState.Loading -> stringResource(Res.string.eat_loading)
+            is FoodDataState.Error -> stringResource(Res.string.eat_load_error)
+            is FoodDataState.NoTableSelected -> stringResource(Res.string.eat_no_table)
             is FoodDataState.Selected -> when (val selectionState = state.selectionState) {
                 is FoodSelectionState.Chosen -> selectionState.food.name
-                FoodSelectionState.NoAvailableFood -> "没有可供选择的食物！"
-                FoodSelectionState.Idle -> "点击查询今天吃什么"
+                FoodSelectionState.NoAvailableFood -> stringResource(Res.string.eat_empty)
+                FoodSelectionState.Idle -> stringResource(Res.string.eat_placeholder)
             }
         }
 
@@ -103,7 +135,7 @@ private fun FoodChooseContent(
         ) {
             if (state is FoodDataState.Error) {
                 WteErrorPanel(
-                    message = "TAT，遇到了一点错误...",
+                    message = stringResource(Res.string.common_error),
                     modifier = Modifier.align(Alignment.Center),
                     retry = retry
                 )
@@ -144,37 +176,37 @@ private fun FoodChooseContent(
                         .height(height)
 
                     WtePrimaryButton(
-                        text = "查询",
+                        text = stringResource(Res.string.eat_query),
                         modifier = modifier,
                         onClick = onClickRandomFood
                     )
                     CardButton(
-                        text = "清除",
+                        text = stringResource(Res.string.eat_clear),
                         modifier = modifier,
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear,
-                                contentDescription = "清除"
+                                contentDescription = stringResource(Res.string.eat_clear)
                             )
                         }
                     ) { onClickClear() }
                     CardButton(
-                        text = "忽略",
+                        text = stringResource(Res.string.eat_ignore),
                         modifier = modifier,
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Block,
-                                contentDescription = "忽略"
+                                contentDescription = stringResource(Res.string.eat_ignore)
                             )
                         }
                     ) { onClickIgnore() }
                     CardButton(
-                        text = "恢复全部",
+                        text = stringResource(Res.string.eat_restore_all),
                         modifier = modifier,
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear_all,
-                                contentDescription = "恢复全部"
+                                contentDescription = stringResource(Res.string.eat_restore_all)
                             )
                         }
                     ) { onClickClearIgnore() }
@@ -198,7 +230,7 @@ private fun FoodChooseContent(
             ) {
                 Icon(
                     imageVector = MaterialIcons.Filled.Edit,
-                    contentDescription = "编辑"
+                    contentDescription = stringResource(Res.string.eat_edit)
                 )
             }
         }

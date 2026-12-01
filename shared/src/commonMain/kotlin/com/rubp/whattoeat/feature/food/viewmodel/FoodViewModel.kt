@@ -122,9 +122,11 @@ class FoodViewModel(
         }
     }
 
-    fun deleteFoodById(id: Long) = launchLocked(
+    fun deleteFoodById(id: Long,
+                       successMessage: String? = null
+    ) = launchLocked(
         errorLogMessage = "Failed to delete food: foodId=$id",
-        successMessage = "删除成功"
+        successMessage = successMessage
     ) {
         if (foodRepository.deleteById(id) == 0) throw FoodNotFoundException(id)
         selectionIdStateFlow.update { current ->
@@ -153,9 +155,9 @@ class FoodViewModel(
         else selectionIdStateFlow.value = FoodSelectionIdState.Chosen(id)
     }
 
-    fun ignoreChosenFood() = launchLocked(
+    fun ignoreChosenFood(successMessage: String? = null) = launchLocked(
         errorLogMessage = "Failed to ignore selected food",
-        successMessage = "已忽略当前选择食物"
+        successMessage = successMessage
     ) {
         val selectionState = selectionIdStateFlow.value
         val id = (selectionState as? FoodSelectionIdState.Chosen)?.id ?: throw NoFoodSelectedException()
@@ -164,27 +166,28 @@ class FoodViewModel(
         if (update == 0) throw FoodNotFoundException(id)
     }
 
-    fun recoverAll() = launchLocked(
+    fun recoverAll(successMessage: String? = null) = launchLocked(
         errorLogMessage = "Failed to restore all ignored foods",
-        successMessage = "已恢复所有被忽略的食物"
+        successMessage = successMessage
     ) {
         val id = requireCurrentTableId()
         foodRepository.updateAllMarked(id, marked = true)
     }
 
-    fun clearSelection() = launchLocked(
+    fun clearSelection(successMessage: String? = null) = launchLocked(
         errorLogMessage = "Failed to clear food selection",
-        successMessage = "已清除当前选择"
+        successMessage = successMessage
     ) {
         selectionIdStateFlow.value = FoodSelectionIdState.Idle
     }
 
     // table
     fun exportTable(
-        onExport: suspend (String) -> Unit
+        onExport: suspend (String) -> Unit,
+        successMessage: String? = null
     ) = launchLocked(
         errorLogMessage = "Failed to export food table",
-        successMessage = "已导出json至剪贴板"
+        successMessage =successMessage
     ) {
         val id = foodTableSelectionRepository.getFoodTableId() ?: throw NoTableSelectedException()
         val table = foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id)
@@ -192,9 +195,11 @@ class FoodViewModel(
         onExport(foodTableToJson(table, foods))
     }
 
-    fun importTable(json: String) = launchLocked(
+    fun importTable(json: String,
+                    successMessage: String? = null
+    ) = launchLocked(
         errorLogMessage = "Failed to import food table",
-        successMessage = "已导入表格"
+        successMessage =successMessage
     ) {
 
         val foodTableDto = try {
@@ -240,9 +245,9 @@ class FoodViewModel(
         }
     }
 
-    fun deleteTable() = launchLocked(
+    fun deleteTable(successMessage: String? = null) = launchLocked(
         errorLogMessage = "Failed to delete food table",
-        successMessage = "已删除表格"
+        successMessage = successMessage
     ) {
         val id = requireCurrentTableId()
         val tables = foodTableRepository.findAllOnce()
