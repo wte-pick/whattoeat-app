@@ -2,6 +2,7 @@ package com.rubp.whattoeat.feature.settings.data.repository
 
 import com.rubp.whattoeat.core.data.exception.DataAccessException
 import com.rubp.whattoeat.core.data.exception.withDataAccess
+import com.rubp.whattoeat.core.i18n.AppLanguage
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.feature.settings.data.preferences.SettingsPreferences
 import kotlinx.coroutines.flow.Flow
@@ -13,6 +14,21 @@ class SettingsRepository(
     val themeModeFlow: Flow<ThemeMode> = settingsPreferences.themeModeFlow
         .catch { throw DataAccessException.wrapOrThrowCancellationException(it) }
 
+    val appLanguageFlow: Flow<AppLanguage> =
+        settingsPreferences.appLanguageFlow.catch {
+            throw DataAccessException
+                .wrapOrThrowCancellationException(it)
+        }
+
+    fun currentAppLanguage(): AppLanguage {
+        return settingsPreferences.currentAppLanguage()
+    }
+
     suspend fun saveThemeMode(themeMode: ThemeMode) =
         withDataAccess { settingsPreferences.saveThemeMode(themeMode) }
+
+    suspend fun saveAppLanguage(language: AppLanguage) =
+        withDataAccess {
+            settingsPreferences.saveAppLanguage(language)
+        }
 }
