@@ -4,7 +4,9 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
@@ -51,9 +53,11 @@ fun MainScreen(
     appViewModelFactory: ViewModelProvider.Factory,
     settingsViewModel: SettingsViewModel,
     recorder: DeduplicatingExceptionLogRecorder
-){
+) {
     val navController = rememberNavController()
     val foodViewModel: FoodViewModel = viewModel(factory = appViewModelFactory)
+
+    val appLanguage by settingsViewModel.appLanguageStateFlow.collectAsState()
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination: NavDestination? = navBackStackEntry?.destination
@@ -65,68 +69,77 @@ fun MainScreen(
         else -> null
     }
 
-    Box{
-        Box{
-            NavHost(
-                navController = navController,
-                startDestination = Home,
-                enterTransition =  { EnterTransition.None },
-                exitTransition = { ExitTransition.None }
-            ){
-                composable<Home>{ HomeScreen(
-                    onNavigateToFoodChoose = { navController.navigate(FoodChoose)}, // Home -> FoodChoose
-                    onNavigateToPracticalWebsite = { navController.navigate(PracticalWebsite) }, // Home -> PracticalWebsite
-                    onNavigateToOther = { navController.navigate(Other) }
-                ) }
-                composable<Settings>{ SettingsScreen(
-                    settingsViewModel = settingsViewModel,
-                    onNavigateToLogs = { navController.navigate(Logs) }
-                ) }
-                composable<Logs>{
-                    val logViewModel: LogViewModel = viewModel(factory = appViewModelFactory)
-                    LogScreen(
-                        logViewModel = logViewModel,
-                        onReturnToSettings = { navController.popBackStack() }
-                    )
+    key(appLanguage) {
+        Box {
+            Box {
+                NavHost(
+                    navController = navController,
+                    startDestination = Home,
+                    enterTransition = { EnterTransition.None },
+                    exitTransition = { ExitTransition.None }
+                ) {
+                    composable<Home> {
+                        HomeScreen(
+                            onNavigateToFoodChoose = { navController.navigate(FoodChoose) }, // Home -> FoodChoose
+                            onNavigateToPracticalWebsite = { navController.navigate(PracticalWebsite) }, // Home -> PracticalWebsite
+                            onNavigateToOther = { navController.navigate(Other) }
+                        )
+                    }
+                    composable<Settings> {
+                        SettingsScreen(
+                            settingsViewModel = settingsViewModel,
+                            onNavigateToLogs = { navController.navigate(Logs) }
+                        )
+                    }
+                    composable<Logs> {
+                        val logViewModel: LogViewModel = viewModel(factory = appViewModelFactory)
+                        LogScreen(
+                            logViewModel = logViewModel,
+                            onReturnToSettings = { navController.popBackStack() }
+                        )
+                    }
+                    composable<FoodChoose> {
+                        FoodChooseScreen( // Home <- FoodChoose -> FoodEdit
+                            foodViewModel = foodViewModel,
+                            onNavigateToFoodEdit = { navController.navigate(FoodEdit) },
+                            onReturnToHome = { navController.popBackStack() }
+                        )
+                    }
+                    composable<FoodEdit> {
+                        FoodEditScreen(
+                            foodViewModel = foodViewModel,
+                            recorder = recorder,
+                            onReturnToFoodChoose = { navController.popBackStack() }
+                        )
+                    } // FoodChoose <- FoodEdit
+                    composable<PracticalWebsite> {
+                        PracticalWebsiteScreen(
+                            recorder = recorder,
+                            onReturnToHome = { navController.popBackStack() }
+                        )
+                    }
+                    composable<Other> { OtherScreen { navController.popBackStack() } }
                 }
-                composable<FoodChoose>{ FoodChooseScreen( // Home <- FoodChoose -> FoodEdit
-                    foodViewModel = foodViewModel,
-                    onNavigateToFoodEdit = { navController.navigate(FoodEdit) },
-                    onReturnToHome = { navController.popBackStack() }
-                ) }
-                composable<FoodEdit>{ FoodEditScreen(
-                    foodViewModel = foodViewModel,
-                    recorder = recorder,
-                    onReturnToFoodChoose = { navController.popBackStack()}
-                ) } // FoodChoose <- FoodEdit
-                composable<PracticalWebsite>{
-                    PracticalWebsiteScreen(
-                        recorder = recorder,
-                        onReturnToHome = { navController.popBackStack() }
-                    )
-                }
-                composable<Other>{ OtherScreen{ navController.popBackStack() } }
             }
-        }
 
-        MainBottomBar(
-            mainDestination = mainDestination,
-            modifier = Modifier.align(Alignment.BottomCenter)
-        ){ destination ->
+            MainBottomBar(
+                mainDestination = mainDestination,
+                modifier = Modifier.align(Alignment.BottomCenter)
+            ) { destination ->
 
-            val route = when(destination){
-                MainDestination.Home -> Home
-                MainDestination.Settings -> Settings
-            }
-
-            navController.navigate(route){
-                popUpTo(navController.graph.findStartDestination().id){
-                    saveState = true
+                val route = when (destination) {
+                    MainDestination.Home -> Home
+                    MainDestination.Settings -> Settings
                 }
-                launchSingleTop = true
-                restoreState = true
+
+                navController.navigate(route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
             }
         }
     }
-
 }
