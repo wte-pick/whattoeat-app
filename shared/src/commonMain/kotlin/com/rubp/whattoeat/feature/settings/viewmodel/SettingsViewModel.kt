@@ -11,6 +11,8 @@ import com.rubp.whattoeat.feature.settings.data.repository.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import com.rubp.whattoeat.core.i18n.AppLanguage
+import com.rubp.whattoeat.core.i18n.applyAppLanguage
 
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
@@ -47,5 +49,25 @@ class SettingsViewModel(
         errorLogMessage = "Failed to save theme mode"
     ) {
         settingsRepository.saveThemeMode(themeMode)
+    }
+
+
+
+    val appLanguageStateFlow: StateFlow<AppLanguage> =
+        handler.asReadValue(
+            flow = settingsRepository.appLanguageFlow,
+            errorMessage = "语言设置不可用",
+            errorLogMessage = "Failed to observe app language"
+        ).stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = settingsRepository.currentAppLanguage()
+        )
+
+    fun saveAppLanguage(language: AppLanguage) = runner.launch(
+        errorLogMessage = "Failed to save app language"
+    ) {
+        settingsRepository.saveAppLanguage(language)
+        applyAppLanguage(language)
     }
 }
