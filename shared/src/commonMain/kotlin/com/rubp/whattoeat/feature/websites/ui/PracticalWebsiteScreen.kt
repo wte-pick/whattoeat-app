@@ -30,7 +30,9 @@ import com.rubp.whattoeat.core.ui.feedback.LocalUiFeedback
 import com.rubp.whattoeat.feature.websites.model.practicalWebsites
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.websites_title
+import whattoeat.shared.generated.resources.Res
 
 @Composable
 fun PracticalWebsiteScreen(
@@ -71,7 +73,7 @@ private fun PracticalWebsiteContent(
         topBar = {
             WteTopBar(
                 onClickReturn = onReturnToHome,
-                title = "实用网站"
+                title = stringResource(Res.string.websites_title)
             )
         }
     ) { paddingValues ->
@@ -92,8 +94,8 @@ private fun PracticalWebsiteContent(
         ){
             items(practicalWebsites) { item ->
                 CardButton(
-                    title = item.title,
-                    subtitle = item.subtitle,
+                    title = stringResource(item.title),
+                    subtitle = stringResource(item.subtitle),
                     modifier = modifier,
                     icon = {
                         when (val src = item.iconSource) {
