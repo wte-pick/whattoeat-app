@@ -26,11 +26,19 @@ import com.rubp.whattoeat.BuildKonfig
 import com.rubp.whattoeat.app.ui.MainBottomBarSpacer
 import com.rubp.whattoeat.core.ui.components.button.CardButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
+import com.rubp.whattoeat.core.i18n.AppLanguage
 import com.rubp.whattoeat.core.ui.icons.GitHubIcon
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.feature.settings.viewmodel.SettingsViewModel
-
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.settings_app_info_about
+import whattoeat.shared.generated.resources.settings_app_info_github
+import whattoeat.shared.generated.resources.settings_app_info_title
+import whattoeat.shared.generated.resources.settings_app_info_version
+import whattoeat.shared.generated.resources.settings_app_info_logs_title
+import whattoeat.shared.generated.resources.settings_app_info_logs_subtitle
 
 @Composable
 fun SettingsScreen(
@@ -38,10 +46,13 @@ fun SettingsScreen(
     onNavigateToLogs: () -> Unit
 ){
     val themeMode by settingsViewModel.themeModeStateFlow.collectAsState()
+    val appLanguage by settingsViewModel.appLanguageStateFlow.collectAsState()
     SettingsContent(
         themeMode = themeMode,
         onThemeModeChange = settingsViewModel::saveThemeMode,
-        onNavigateToLogs = onNavigateToLogs
+        onNavigateToLogs = onNavigateToLogs,
+        appLanguage = appLanguage,
+        onAppLanguageChange = settingsViewModel::saveAppLanguage
     )
 }
 
@@ -49,7 +60,9 @@ fun SettingsScreen(
 fun SettingsContent(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onNavigateToLogs: () -> Unit
+    onNavigateToLogs: () -> Unit,
+    appLanguage: AppLanguage,
+    onAppLanguageChange: (AppLanguage) -> Unit
 ){
     val cardModifier = Modifier
         .widthIn(max = 560.dp)
@@ -78,6 +91,15 @@ fun SettingsContent(
                     modifier = cardModifier
                 )
             }
+
+            item {
+                LanguageSettings(
+                    appLanguage = appLanguage,
+                    onAppLanguageChange = onAppLanguageChange,
+                    modifier = cardModifier
+                )
+            }
+
             item {
                 AppInfo(onNavigateToLogs = onNavigateToLogs, modifier = cardModifier)
             }
@@ -99,16 +121,19 @@ private fun AppInfo(
         modifier = modifier
     ){
         Text(
-            text = "软件信息",
+            text = stringResource(Res.string.settings_app_info_title),
             style = MaterialTheme.typography.titleMedium
         )
         CardButton(
-            title = "关于本程序",
-            subtitle = "版本号：${BuildKonfig.VERSION_NAME}",
+            title = stringResource(Res.string.settings_app_info_about),
+            subtitle = stringResource(
+                Res.string.settings_app_info_version,
+                BuildKonfig.VERSION_NAME
+            ),
             icon = {
                 Icon(
                     imageVector = GitHubIcon,
-                    contentDescription = "跳转至github仓库",
+                    contentDescription = stringResource(Res.string.settings_app_info_github),
                     modifier = Modifier.size(36.dp)
                 )
             }
@@ -116,8 +141,8 @@ private fun AppInfo(
             uriHandler.openUri("https://github.com/RuBP-cmd/WhatToEat2")
         }
         CardButton(
-            title = "查看日志",
-            subtitle = "查看本机保存的错误日志",
+            title = stringResource(Res.string.settings_app_info_logs_title),
+            subtitle = stringResource(Res.string.settings_app_info_logs_subtitle),
             icon = {
                 Icon(
                     imageVector = MaterialIcons.Filled.Description,
@@ -137,7 +162,9 @@ private fun SettingsContentLightPreview(){
         SettingsContent(
             themeMode = ThemeMode.Light,
             onThemeModeChange = {},
-            onNavigateToLogs = {}
+            onNavigateToLogs = {},
+            appLanguage = AppLanguage.Chinese,
+            onAppLanguageChange = {}
         )
     }
 }
@@ -149,7 +176,9 @@ private fun SettingsContentDarkPreview(){
         SettingsContent(
             themeMode = ThemeMode.Dark,
             onThemeModeChange = {},
-            onNavigateToLogs = {}
+            onNavigateToLogs = {},
+            appLanguage = AppLanguage.Chinese,
+            onAppLanguageChange = {}
         )
     }
 }
