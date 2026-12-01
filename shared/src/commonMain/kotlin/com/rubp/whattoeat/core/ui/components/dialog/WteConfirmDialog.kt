@@ -18,6 +18,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.theme.WteTheme
+import whattoeat.shared.generated.resources.Res
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.common_cancel
+import whattoeat.shared.generated.resources.common_confirm
 
 /**
  * 通用确认弹窗，由调用方控制显示、关闭和业务操作。
@@ -36,12 +40,15 @@ fun WteConfirmDialog(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
-    confirmText: String = "确定",
-    dismissText: String = "取消",
+    confirmText: String? = null,
+    dismissText: String? = null,
     isDestructive: Boolean = false,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val confirmLabel = confirmText ?: stringResource(Res.string.common_confirm)
+    val dismissLabel = dismissText ?: stringResource(Res.string.common_cancel)
+
     val colorScheme = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(20.dp)
 
@@ -76,7 +83,7 @@ fun WteConfirmDialog(
                     contentColor = if (isDestructive) colorScheme.onError else colorScheme.onPrimary
                 )
             ) {
-                Text(text = confirmText)
+                Text(text = confirmLabel)
             }
         },
         dismissButton = {
@@ -84,7 +91,7 @@ fun WteConfirmDialog(
                 onClick = onDismiss,
                 colors = ButtonDefaults.textButtonColors(contentColor = colorScheme.onSurfaceVariant)
             ) {
-                Text(text = dismissText)
+                Text(text = dismissLabel)
             }
         }
     )
