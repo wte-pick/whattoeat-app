@@ -10,7 +10,6 @@ import com.composables.icons.materialicons.filled.Saved_search
 import com.composables.icons.materialicons.outlined.Account_balance
 import whattoeat.shared.generated.resources.Res
 import whattoeat.shared.generated.resources.bilibili
-import org.jetbrains.compose.resources.StringResource
 import whattoeat.shared.generated.resources.website_bilibili_name
 import whattoeat.shared.generated.resources.website_bilibili_subtitle
 import whattoeat.shared.generated.resources.website_cet_subtitle
