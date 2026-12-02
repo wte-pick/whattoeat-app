@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import whattoeat.shared.generated.resources.Res
 import whattoeat.shared.generated.resources.common_cancel
-import whattoeat.shared.generated.resources.common_confirm
 import whattoeat.shared.generated.resources.common_save
 
 @Composable
