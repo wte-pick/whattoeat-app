@@ -44,7 +44,6 @@
     <string name="settings_app_info_logs_title">查看日志</string>
     <string name="settings_app_info_logs_subtitle">查看本机保存的错误日志</string>
 
-
     <!-- 首页 -->
     <string name="home_title">今天吃什么</string>
     <string name="home_subtitle">从当前清单中随机抽取一项</string>
@@ -138,4 +137,10 @@
     <string name="food_row_delete">删除此行数据</string>
     <string name="food_row_name_placeholder">请输入名称</string>
     <string name="food_row_invalid_weight">请输入有效数字</string>
+
+    <!-- 全局反馈 -->
+    <string name="feedback_log_init_failed">文件日志不可用，本次运行无法保存日志文件，其他功能仍可使用。</string>
+    <string name="feedback_unexpected_error_title">未预期的错误</string>
+    <string name="feedback_unexpected_error_message">哦不，遇到了一个未预期的错误或是一个当前无法处理的异常。</string>
+    <string name="feedback_unexpected_error_dismiss">知道了</string>
 </resources>

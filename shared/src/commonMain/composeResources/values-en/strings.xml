@@ -137,4 +137,10 @@
     <string name="food_row_delete">Delete this row</string>
     <string name="food_row_name_placeholder">Enter a name</string>
     <string name="food_row_invalid_weight">Enter a valid number</string>
+
+    <!-- Global feedback -->
+    <string name="feedback_log_init_failed">File logging is unavailable. Logs cannot be saved during this run, but other features remain available.</string>
+    <string name="feedback_unexpected_error_title">Unexpected error</string>
+    <string name="feedback_unexpected_error_message">Oops, an unexpected error occurred or the app encountered an exception it could not handle.</string>
+    <string name="feedback_unexpected_error_dismiss">Got it</string>
 </resources>
