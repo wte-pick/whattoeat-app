@@ -74,14 +74,14 @@ class UiFlowHandler(
      */
     fun <T> asReadValue(
         flow: Flow<T>,
-        errorMessage: String,
+        errorMessage: StringResource,
         errorLogMessage: String
     ): Flow<T> = flow.catch { cause ->
         when (cause) {
             is CancellationException -> throw cause // 取消协程的信号
             is Exception -> {
                 log.e(cause) { errorLogMessage }
-                onMessage(errorMessage)
+                onMessage(getString(errorMessage))
             }
             else -> {
                 try {

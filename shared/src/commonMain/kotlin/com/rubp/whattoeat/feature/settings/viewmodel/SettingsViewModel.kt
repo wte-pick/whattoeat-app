@@ -13,7 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import com.rubp.whattoeat.core.i18n.AppLanguage
 import com.rubp.whattoeat.core.i18n.applyAppLanguage
-
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.settings_theme_unavailable
+import whattoeat.shared.generated.resources.settings_language_unavailable
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     feedback: UiFeedback,
@@ -37,7 +40,7 @@ class SettingsViewModel(
 
     val themeModeStateFlow: StateFlow<ThemeMode> = handler.asReadValue(
         flow = settingsRepository.themeModeFlow,
-        errorMessage = "主题设置不可用",
+        errorMessage = Res.string.settings_theme_unavailable,
         errorLogMessage = "Failed to observe theme mode"
     ).stateIn(
         scope = viewModelScope,
@@ -56,7 +59,7 @@ class SettingsViewModel(
     val appLanguageStateFlow: StateFlow<AppLanguage> =
         handler.asReadValue(
             flow = settingsRepository.appLanguageFlow,
-            errorMessage = "语言设置不可用",
+            errorMessage = Res.string.settings_language_unavailable,
             errorLogMessage = "Failed to observe app language"
         ).stateIn(
             scope = viewModelScope,
