@@ -11,6 +11,7 @@
     <string name="common_error">TAT，Ran into some errors ...</string>
     <string name="common_delete">Deleted successfully</string>
     <string name="common_retry">Retry</string>
+    <string name="common_refresh">Refresh</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
@@ -143,4 +144,14 @@
     <string name="feedback_unexpected_error_title">Unexpected error</string>
     <string name="feedback_unexpected_error_message">Oops, an unexpected error occurred or the app encountered an exception it could not handle.</string>
     <string name="feedback_unexpected_error_dismiss">Got it</string>
+
+    <!-- Logs -->
+    <string name="log_title">Logs</string>
+    <string name="log_read_failed">Failed to load logs. Please refresh and try again.</string>
+    <string name="log_empty">No logs available</string>
+    <string name="log_file_summary">%1$s · %2$s bytes</string>
+    <string name="log_empty_file">No logs in this file</string>
+    <string name="log_record_title">Log %1$s</string>
+    <string name="log_copy_description">Copy log</string>
+    <string name="log_copy_success">Log copied</string>
 </resources>
