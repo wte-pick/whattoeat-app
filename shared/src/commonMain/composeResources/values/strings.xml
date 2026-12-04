@@ -10,6 +10,7 @@
     <string name="common_dismiss">关闭提示</string>
     <string name="common_error">TAT，遇到了一点错误...</string>
     <string name="common_delete">删除成功</string>
+    <string name="common_retry">重试</string>
 
     <!-- 底部导航 -->
     <string name="nav_home">首页</string>

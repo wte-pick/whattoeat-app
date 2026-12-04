@@ -10,6 +10,7 @@
     <string name="common_dismiss">Dismiss</string>
     <string name="common_error">TAT，Ran into some errors ...</string>
     <string name="common_delete">Deleted successfully</string>
+    <string name="common_retry">Retry</string>
 
     <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
