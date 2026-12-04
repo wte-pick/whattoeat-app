@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import com.rubp.whattoeat.core.i18n.AppLanguage
 import com.rubp.whattoeat.core.i18n.applyAppLanguage
-import org.jetbrains.compose.resources.stringResource
 import whattoeat.shared.generated.resources.Res
 import whattoeat.shared.generated.resources.settings_theme_unavailable
 import whattoeat.shared.generated.resources.settings_language_unavailable
