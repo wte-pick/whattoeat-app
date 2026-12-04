@@ -72,7 +72,7 @@ private fun WteErrorPanelDarkPreview() {
             contentAlignment = Alignment.Center
         ) {
             WteErrorPanel(
-                message = "遇到了一点错误..."
+                message = stringResource(Res.string.common_error)
             ) { }
         }
     }
