@@ -15,12 +15,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.ui.components.button.WteSecondaryButton
-
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.common_retry
+import whattoeat.shared.generated.resources.common_error
 @Composable
 fun WteErrorPanel(
     message: String,
     modifier: Modifier = Modifier,
-    retryText: String = "重试",
+    retryText: String = stringResource(Res.string.common_retry),
     retry: () -> Unit
 ) {
     Column(
@@ -52,7 +55,7 @@ private fun WteErrorPanelLightPreview() {
             contentAlignment = Alignment.Center
         ) {
             WteErrorPanel(
-                message = "遇到了一点错误..."
+                message = stringResource(Res.string.common_error)
             ) { }
         }
     }
