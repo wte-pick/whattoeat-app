@@ -22,7 +22,10 @@ import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Content_copy
 import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.button.WteSquareIconButton
-
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.log_record_title
+import whattoeat.shared.generated.resources.log_copy_description
 
 @Composable
 internal fun LogRecordItem(
@@ -47,7 +50,7 @@ internal fun LogRecordItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "日志 $number",
+                    text = stringResource(Res.string.log_record_title, number.toString()),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -59,7 +62,7 @@ internal fun LogRecordItem(
                 ) {
                     Icon(
                         imageVector = MaterialIcons.Filled.Content_copy,
-                        contentDescription = "复制日志",
+                        contentDescription = stringResource(Res.string.log_copy_description),
                         modifier = Modifier.size(20.dp)
                     )
                 }

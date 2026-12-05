@@ -62,8 +62,8 @@ class LogViewModel(
     }
 
 
-    fun copyLog(content: String, copyToClipboard: suspend (String) -> Unit) = runner.launch(
-        successMessage = "日志已复制",
+    fun copyLog(content: String,  successMessage: String,copyToClipboard: suspend (String) -> Unit) = runner.launch(
+        successMessage = successMessage,
         errorLogMessage = "Failed to copy log record"
     ) {
         copyToClipboard(content)

@@ -36,6 +36,15 @@ import com.rubp.whattoeat.core.ui.components.state.WteErrorPanel
 import com.rubp.whattoeat.feature.logs.data.model.LogFileInfo
 import com.rubp.whattoeat.feature.logs.data.model.LogSnapshot
 import com.rubp.whattoeat.feature.logs.viewmodel.LogViewModel
+import org.jetbrains.compose.resources.stringResource
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.common_refresh
+import whattoeat.shared.generated.resources.log_title
+import whattoeat.shared.generated.resources.log_read_failed
+import whattoeat.shared.generated.resources.log_empty
+import whattoeat.shared.generated.resources.log_file_summary
+import whattoeat.shared.generated.resources.log_empty_file
+import whattoeat.shared.generated.resources.log_copy_success
 
 @Composable
 fun LogScreen(
@@ -44,11 +53,15 @@ fun LogScreen(
 ) {
     val logState by logViewModel.logStateFlow.collectAsState()
     val clipboard = LocalClipboard.current
+
+    val copySuccessMessage = stringResource(
+        Res.string.log_copy_success
+    )
     LogContent(
         logState = logState,
         onFileSelected = logViewModel::selectFile,
         onRefresh = logViewModel::refresh,
-        onCopy = { content -> logViewModel.copyLog(content, clipboard::setPlainText) },
+        onCopy = { content -> logViewModel.copyLog(content, copySuccessMessage,clipboard::setPlainText) },
         onReturnToSettings = onReturnToSettings
     )
 }
@@ -64,7 +77,7 @@ private fun LogContent(
     Scaffold(
         topBar = {
             WteTopBar(
-                title = "日志",
+                title = stringResource(Res.string.log_title),
                 onClickReturn = onReturnToSettings
             )
         }
@@ -79,8 +92,8 @@ private fun LogContent(
             when (logState) {
                 ReadState.Loading -> CircularProgressIndicator()
                 is ReadState.Error -> WteErrorPanel(
-                    message = "日志读取失败，请刷新重试",
-                    retryText = "刷新",
+                    message = stringResource(Res.string.log_read_failed),
+                    retryText = stringResource(Res.string.common_refresh),
                     retry = onRefresh
                 )
                 is ReadState.Success -> LogDetails(
@@ -104,7 +117,7 @@ private fun LogDetails(
     if (snapshot.files.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
             Text(
-                text = "暂无日志",
+                text = stringResource(Res.string.log_empty),
                 style = MaterialTheme.typography.bodyLarge
             )
         }
@@ -137,7 +150,11 @@ private fun LogDetails(
 
         val selectedFile = snapshot.files.find { it.name == snapshot.selectedFileName }
         Text(
-            text = "${snapshot.selectedFileName} · ${selectedFile?.sizeBytes ?: 0} 字节",
+            text = stringResource(
+                Res.string.log_file_summary,
+                snapshot.selectedFileName.orEmpty(),
+                (selectedFile?.sizeBytes ?: 0L).toString()
+            ),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -147,7 +164,7 @@ private fun LogDetails(
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "此文件暂无日志", style = MaterialTheme.typography.bodyLarge)
+                Text( text = stringResource(Res.string.log_empty_file), style = MaterialTheme.typography.bodyLarge)
             }
         } else {
             key(snapshot.selectedFileName) {
