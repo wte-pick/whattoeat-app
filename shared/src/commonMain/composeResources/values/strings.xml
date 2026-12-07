@@ -102,6 +102,7 @@
 
     <!-- 编辑清单 -->
     <string name="food_edit_title">编辑清单</string>
+    <string name="food_default_table_name">默认表格</string>
     <string name="food_edit_new_table">新建表格</string>
     <string name="food_edit_rename_table">重命名表格</string>
     <string name="food_edit_delete_table">删除表格</string>
@@ -138,6 +139,14 @@
     <string name="food_row_delete">删除此行数据</string>
     <string name="food_row_name_placeholder">请输入名称</string>
     <string name="food_row_invalid_weight">请输入有效数字</string>
+
+    <!-- 清单业务错误 -->
+    <string name="food_error_food_not_found">该食物已不存在</string>
+    <string name="food_error_table_not_found">该表格已不存在</string>
+    <string name="food_error_invalid_json">JSON 格式错误</string>
+    <string name="food_error_clipboard_empty">未获取到表格数据</string>
+    <string name="food_error_no_food_selected">请先选择一个食物</string>
+    <string name="food_error_no_table_selected">请先选择一个表格</string>
 
     <!-- 全局反馈 -->
     <string name="feedback_log_init_failed">文件日志不可用，本次运行无法保存日志文件，其他功能仍可使用。</string>

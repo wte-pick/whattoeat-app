@@ -102,6 +102,7 @@
 
     <!-- Edit list -->
     <string name="food_edit_title">Edit list</string>
+    <string name="food_default_table_name">Default table</string>
     <string name="food_edit_new_table">New table</string>
     <string name="food_edit_rename_table">Rename table</string>
     <string name="food_edit_delete_table">Delete table</string>
@@ -138,6 +139,14 @@
     <string name="food_row_delete">Delete this row</string>
     <string name="food_row_name_placeholder">Enter a name</string>
     <string name="food_row_invalid_weight">Enter a valid number</string>
+
+    <!-- 清单业务错误 -->
+    <string name="food_error_food_not_found">This food no longer exists</string>
+    <string name="food_error_table_not_found">This table no longer exists</string>
+    <string name="food_error_invalid_json">Invalid JSON format</string>
+    <string name="food_error_clipboard_empty">No table data was found in the clipboard</string>
+    <string name="food_error_no_food_selected">Please select a food first</string>
+    <string name="food_error_no_table_selected">Please select a table first</string>
 
     <!-- Global feedback -->
     <string name="feedback_log_init_failed">File logging is unavailable. Logs cannot be saved during this run, but other features remain available.</string>
