@@ -110,9 +110,7 @@
     <string name="food_edit_export_table">Export table</string>
     <string name="food_edit_help">Help</string>
     <string name="food_edit_add_dish">Add dish</string>
-    <string name="food_edit_msg_no_data">No table data found</string>
     <string name="food_edit_msg_imported">Table imported</string>
-    <string name="food_edit_msg_json_error">Invalid JSON format</string>
     <string name="food_edit_msg_no_table">No table selected</string>
     <string name="food_edit_msg_exported">JSON copied to clipboard</string>
     <string name="food_edit_msg_table_deleted">Table deleted</string>

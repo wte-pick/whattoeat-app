@@ -110,9 +110,7 @@
     <string name="food_edit_export_table">导出表格</string>
     <string name="food_edit_help">帮助</string>
     <string name="food_edit_add_dish">添加新菜品</string>
-    <string name="food_edit_msg_no_data">未获取到表格数据</string>
     <string name="food_edit_msg_imported">已导入表格</string>
-    <string name="food_edit_msg_json_error">json格式错误</string>
     <string name="food_edit_msg_no_table">当前没有选中表格</string>
     <string name="food_edit_msg_exported">已导出json至剪贴板</string>
     <string name="food_edit_msg_table_deleted">已删除表格</string>
