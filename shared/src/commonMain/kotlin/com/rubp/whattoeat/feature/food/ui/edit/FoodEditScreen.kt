@@ -58,7 +58,7 @@ import whattoeat.shared.generated.resources.food_edit_msg_imported
 import whattoeat.shared.generated.resources.food_edit_msg_exported
 import whattoeat.shared.generated.resources.food_edit_msg_table_deleted
 import whattoeat.shared.generated.resources.common_delete
-
+import whattoeat.shared.generated.resources.food_error_clipboard_empty
 @Composable
 fun FoodEditScreen(
     foodViewModel: FoodViewModel,
@@ -91,7 +91,9 @@ fun FoodEditScreen(
         )
     }
     val clipboard = LocalClipboard.current
-
+    val clipboardEmptyMessage = stringResource(
+        Res.string.food_error_clipboard_empty
+    )
     FoodEditContent(
         modifier = modifier,
         state = state,
@@ -108,7 +110,9 @@ fun FoodEditScreen(
                 errorLogMessage = "Failed to read food table data from clipboard"
             ) {
                 val input = clipboard.getPlainText()
-                    ?: throw NoClipboardTableDataException()
+                    ?: throw NoClipboardTableDataException(
+                        clipboardEmptyMessage
+                    )
                 foodViewModel.importTable(
                     json = input,
                     successMessage = importedMessage

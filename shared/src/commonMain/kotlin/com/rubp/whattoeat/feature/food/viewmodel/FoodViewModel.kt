@@ -36,6 +36,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.SerializationException
+import org.jetbrains.compose.resources.getString
+import whattoeat.shared.generated.resources.Res
+import whattoeat.shared.generated.resources.food_error_food_not_found
+import whattoeat.shared.generated.resources.food_error_table_not_found
+import whattoeat.shared.generated.resources.food_error_invalid_json
+import whattoeat.shared.generated.resources.food_error_no_food_selected
+import whattoeat.shared.generated.resources.food_error_no_table_selected
+import whattoeat.shared.generated.resources.food_default_table_name
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FoodViewModel(
@@ -82,7 +90,9 @@ class FoodViewModel(
             errorLogMessage = "Failed to initialize default food table"
         ) {
             if(foodTableRepository.findAllOnce().isEmpty()) {
-                createTableInternal("默认表格")
+                createTableInternal(
+                    getString(Res.string.food_default_table_name)
+                )
             }
         }
     }
@@ -102,7 +112,10 @@ class FoodViewModel(
         errorLogMessage = "Failed to update food name: foodId=$id"
     ) {
         if (foodRepository.updateName(id, name) == 0) {
-            throw FoodNotFoundException(id)
+            throw FoodNotFoundException(
+                id,
+                message = getString(Res.string.food_error_food_not_found)
+            )
         }
     }
 
@@ -110,7 +123,10 @@ class FoodViewModel(
         errorLogMessage = "Failed to update food weight: foodId=$id, weight=$weight"
     ) {
         if (foodRepository.updateWeight(id, weight) == 0) {
-            throw FoodNotFoundException(id)
+            throw FoodNotFoundException(
+                id,
+                message = getString(Res.string.food_error_food_not_found)
+            )
         }
     }
 
@@ -118,7 +134,10 @@ class FoodViewModel(
         errorLogMessage = "Failed to update food marked state: foodId=$id, marked=$marked"
     ) {
         if (foodRepository.updateMarked(id, marked) == 0) {
-            throw FoodNotFoundException(id)
+            throw FoodNotFoundException(
+                id,
+                message = getString(Res.string.food_error_food_not_found)
+            )
         }
     }
 
@@ -128,7 +147,10 @@ class FoodViewModel(
         errorLogMessage = "Failed to delete food: foodId=$id",
         successMessage = successMessage
     ) {
-        if (foodRepository.deleteById(id) == 0) throw FoodNotFoundException(id)
+        if (foodRepository.deleteById(id) == 0) throw FoodNotFoundException(
+            id,
+            message = getString(Res.string.food_error_food_not_found)
+        )
         selectionIdStateFlow.update { current ->
             if (current is FoodSelectionIdState.Chosen && current.id == id)
                 FoodSelectionIdState.Idle
@@ -160,10 +182,13 @@ class FoodViewModel(
         successMessage = successMessage
     ) {
         val selectionState = selectionIdStateFlow.value
-        val id = (selectionState as? FoodSelectionIdState.Chosen)?.id ?: throw NoFoodSelectedException()
+        val id = (selectionState as? FoodSelectionIdState.Chosen)?.id ?: throw NoFoodSelectedException(getString(Res.string.food_error_no_food_selected))
 
         val update = foodRepository.updateMarked(id, false)
-        if (update == 0) throw FoodNotFoundException(id)
+        if (update == 0) throw FoodNotFoundException(
+            id,
+            message = getString(Res.string.food_error_food_not_found)
+        )
     }
 
     fun recoverAll(successMessage: String? = null) = launchLocked(
@@ -189,8 +214,8 @@ class FoodViewModel(
         errorLogMessage = "Failed to export food table",
         successMessage =successMessage
     ) {
-        val id = foodTableSelectionRepository.getFoodTableId() ?: throw NoTableSelectedException()
-        val table = foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id)
+        val id = foodTableSelectionRepository.getFoodTableId() ?: throw NoTableSelectedException( getString(Res.string.food_error_no_table_selected))
+        val table = foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id, message = getString(Res.string.food_error_table_not_found))
         val foods = foodRepository.findByTableIdOnce(id)
         onExport(foodTableToJson(table, foods))
     }
@@ -205,7 +230,9 @@ class FoodViewModel(
         val foodTableDto = try {
             jsonToFoodTableDto(json)
         } catch (_: SerializationException) {
-            throw InvalidFoodTableJsonException()
+            throw InvalidFoodTableJsonException(
+                getString(Res.string.food_error_invalid_json)
+            )
         }
 
         val id = foodTableRepository.insertWithFood(
@@ -223,7 +250,7 @@ class FoodViewModel(
     fun switchTable(id: Long) = launchLocked(
         errorLogMessage = "Failed to switch food table: tableId=$id"
     ) {
-        foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id)
+        foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id, message = getString(Res.string.food_error_table_not_found))
         val preId = foodTableSelectionRepository.getFoodTableId()
         if(id == preId) return@launchLocked
         foodTableSelectionRepository.saveFoodTableId(id)
@@ -241,7 +268,10 @@ class FoodViewModel(
     ) {
         val id = requireCurrentTableId()
         if(foodTableRepository.updateName(id, name) == 0) {
-            throw FoodTableNotFoundException(id)
+            throw FoodTableNotFoundException(
+                id,
+                message = getString(Res.string.food_error_table_not_found)
+            )
         }
     }
 
@@ -253,10 +283,10 @@ class FoodViewModel(
         val tables = foodTableRepository.findAllOnce()
 
         val index = tables.indexOfFirst { it.id == id }
-        if(index == -1) throw FoodTableNotFoundException(id)
+        if(index == -1) throw FoodTableNotFoundException(id, message = getString(Res.string.food_error_table_not_found))
 
         if(foodTableRepository.deleteById(id) == 0)
-            throw FoodTableNotFoundException(id)
+            throw FoodTableNotFoundException(id, message = getString(Res.string.food_error_table_not_found))
 
         val newId: Long? = when {
             index - 1 >= 0 -> tables[index - 1].id
@@ -344,7 +374,7 @@ class FoodViewModel(
 
     /** 获取有效的当前表格 ID，并且会在无效时抛出异常 */
     private suspend fun requireCurrentTableId(): Long =
-        getCurrentTableIdOrNull() ?: throw NoTableSelectedException()
+        getCurrentTableIdOrNull() ?: throw NoTableSelectedException(getString(Res.string.food_error_no_table_selected))
 
     private fun launchLocked(
         successMessage: String? = null,
