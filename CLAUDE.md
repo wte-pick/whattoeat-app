@@ -1,3 +1,5 @@
-# Claude Code instructions
+# Claude Code 指令
 
-Read and follow all instructions in [AGENTS.md](./AGENTS.md) before working on this repository.
+在操作本仓库之前，请严格遵守以下项目开发规范：
+
+@AGENTS.md
