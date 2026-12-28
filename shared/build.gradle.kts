@@ -57,19 +57,19 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
-            implementation(libs.compose.icons.material.filled)   // composable icons库
-            implementation(libs.compose.icons.material.outlined) // composable icons库
-            implementation(libs.coil.compose) // coil库，更好的图片支持
-            implementation(libs.coil.network) // coil库，网络图片支持
-            implementation(libs.multiplatform.settings)            // 持久化数据
-            implementation(libs.multiplatform.settings.no.arg)     // 持久化数据
-            implementation(libs.multiplatform.settings.coroutines) // 持久化数据
-            implementation(libs.androidx.room.runtime)      // 数据库
-            implementation(libs.androidx.sqlite.bundled)    // 数据库
-            implementation(libs.kotlinx.serialization.json)   // 导航类型安全路由依赖
-            implementation(libs.androidx.navigation.compose)   // 导航
-            implementation(libs.kermit.logger) // 日志 API 和默认平台输出
-            implementation(libs.kermit.io)     // 文件日志和文件轮换
+            implementation(libs.compose.icons.material.filled)
+            implementation(libs.compose.icons.material.outlined)
+            implementation(libs.coil.compose)
+            implementation(libs.coil.network)
+            implementation(libs.multiplatform.settings)
+            implementation(libs.multiplatform.settings.no.arg)
+            implementation(libs.multiplatform.settings.coroutines)
+            implementation(libs.androidx.room.runtime)
+            implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.androidx.navigation.compose)
+            implementation(libs.kermit.logger)
+            implementation(libs.kermit.io)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
