@@ -10,6 +10,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import com.rubp.whattoeat.core.theme.language.Language
+import com.rubp.whattoeat.core.theme.language.WteChineseStrings
+import com.rubp.whattoeat.core.theme.language.WteEnglishStrings
+import com.rubp.whattoeat.core.theme.language.WteStrings
 
 private val LightColorScheme = lightColorScheme(
     primary = WteOrange,
@@ -161,23 +165,34 @@ private val DarkExtendedColors = WteExtendedColors(
 )
 
 private val LocalWteExtendedColors = staticCompositionLocalOf { LightExtendedColors }
+private val LocalWteStrings = staticCompositionLocalOf { Language.DEFAULT.toWteStrings() }
 
 object WteTheme {
     val extendedColors: WteExtendedColors
         @Composable get() = LocalWteExtendedColors.current
+    val strings: WteStrings
+        @Composable get() = LocalWteStrings.current
 }
 
 @Composable
 fun WhatToEatTheme(
     themeMode: ThemeMode = ThemeMode.System,
+    language: Language = Language.DEFAULT,
     systemInDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val isDarkTheme = themeMode.isDark(systemInDarkTheme)
     val colorScheme: ColorScheme = if (isDarkTheme) DarkColorScheme else LightColorScheme
     val extendedColors = if (isDarkTheme) DarkExtendedColors else LightExtendedColors
+    val strings: WteStrings = when (language) {
+        Language.CHINESE -> WteChineseStrings
+        Language.ENGLISH -> WteEnglishStrings
+    }
 
-    CompositionLocalProvider(LocalWteExtendedColors provides extendedColors) {
+    CompositionLocalProvider(
+        LocalWteExtendedColors provides extendedColors,
+        LocalWteStrings provides strings
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,
@@ -190,15 +205,18 @@ fun WhatToEatTheme(
  * 为 Compose 预览提供应用主题，支持切换浅色与深色模式
  *
  * @param darkTheme 是否参与深色主题
+ * @param language 语言，默认的 Language.DEFAULT = Language.CHINESE
  * @param content 预览的内容
  */
 @Composable
 fun WhatToEatPreviewTheme(
     darkTheme: Boolean = false,
+    language: Language = Language.DEFAULT,
     content: @Composable () -> Unit
 ) {
     WhatToEatTheme(
         themeMode = if(darkTheme) ThemeMode.Dark else ThemeMode.Light,
+        language = language,
         systemInDarkTheme = false,
         content = content
     )
