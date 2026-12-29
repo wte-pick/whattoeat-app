@@ -119,6 +119,10 @@ enum class ThemeMode {
         LIGHT -> false
         DARK -> true
     }
+
+    companion object {
+        val DEFAULT = SYSTEM
+    }
 }
 
 @Immutable
@@ -176,7 +180,7 @@ object WteTheme {
 
 @Composable
 fun WhatToEatTheme(
-    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    themeMode: ThemeMode = ThemeMode.DEFAULT,
     language: Language = Language.DEFAULT,
     systemInDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
