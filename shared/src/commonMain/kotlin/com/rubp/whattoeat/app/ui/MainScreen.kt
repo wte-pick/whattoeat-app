@@ -59,9 +59,9 @@ fun MainScreen(
     val currentDestination: NavDestination? = navBackStackEntry?.destination
 
     val mainDestination: MainDestination? = when {
-        currentDestination == null -> MainDestination.Home
-        currentDestination.hasRoute<Home>() -> MainDestination.Home
-        currentDestination.hasRoute<Settings>() -> MainDestination.Settings
+        currentDestination == null -> MainDestination.HOME
+        currentDestination.hasRoute<Home>() -> MainDestination.HOME
+        currentDestination.hasRoute<Settings>() -> MainDestination.SETTINGS
         else -> null
     }
 
@@ -115,8 +115,8 @@ fun MainScreen(
         ){ destination ->
 
             val route = when(destination){
-                MainDestination.Home -> Home
-                MainDestination.Settings -> Settings
+                MainDestination.HOME -> Home
+                MainDestination.SETTINGS -> Settings
             }
 
             navController.navigate(route){

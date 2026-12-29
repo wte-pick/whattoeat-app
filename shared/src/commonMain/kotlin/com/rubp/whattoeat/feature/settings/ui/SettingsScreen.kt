@@ -135,7 +135,7 @@ private fun AppInfo(
 private fun SettingsContentLightPreview(){
     WhatToEatPreviewTheme (false){
         SettingsContent(
-            themeMode = ThemeMode.Light,
+            themeMode = ThemeMode.LIGHT,
             onThemeModeChange = {},
             onNavigateToLogs = {}
         )
@@ -147,7 +147,7 @@ private fun SettingsContentLightPreview(){
 private fun SettingsContentDarkPreview(){
     WhatToEatPreviewTheme (true){
         SettingsContent(
-            themeMode = ThemeMode.Dark,
+            themeMode = ThemeMode.DARK,
             onThemeModeChange = {},
             onNavigateToLogs = {}
         )

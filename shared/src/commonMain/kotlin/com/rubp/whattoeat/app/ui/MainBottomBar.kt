@@ -93,17 +93,17 @@ fun MainBottomBar(
     val items = listOf(
         MainBottomBarItem(
             label = "首页",
-            selected = mainDestination == MainDestination.Home,
+            selected = mainDestination == MainDestination.HOME,
             filledVector = MaterialIcons.Filled.Home,
             outlinedVector = MaterialIcons.Outlined.Home,
-            destination = MainDestination.Home
+            destination = MainDestination.HOME
         ),
         MainBottomBarItem(
             label = "设置",
-            selected = mainDestination == MainDestination.Settings,
+            selected = mainDestination == MainDestination.SETTINGS,
             filledVector = MaterialIcons.Filled.Settings,
             outlinedVector = MaterialIcons.Outlined.Settings,
-            destination = MainDestination.Settings
+            destination = MainDestination.SETTINGS
         )
     )
 
@@ -194,7 +194,7 @@ private fun MainBottomBarLightPreview() {
     WhatToEatPreviewTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
             MainBottomBar(
-                MainDestination.Home,
+                MainDestination.HOME,
                 onDestinationSelected = {}
             )
         }
@@ -207,7 +207,7 @@ private fun MainBottomBarDarkPreview() {
     WhatToEatPreviewTheme(darkTheme = true) {
         Surface(color = MaterialTheme.colorScheme.background) {
             MainBottomBar(
-                MainDestination.Home,
+                MainDestination.HOME,
                 onDestinationSelected = {}
             )
         }

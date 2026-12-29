@@ -40,7 +40,7 @@ class SettingsViewModel(
     ).stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = ThemeMode.System
+        initialValue = ThemeMode.SYSTEM
     )
 
     fun saveThemeMode(themeMode: ThemeMode) = runner.launch(

@@ -40,19 +40,19 @@ private data class ThemeModeOption(
 
 private val themeModeOptions = listOf(
     ThemeModeOption(
-        mode = ThemeMode.System,
+        mode = ThemeMode.SYSTEM,
         title = "跟随系统",
         description = "根据设备外观自动切换",
         icon = MaterialIcons.Filled.Brightness_auto
     ),
     ThemeModeOption(
-        mode = ThemeMode.Light,
+        mode = ThemeMode.LIGHT,
         title = "浅色模式",
         description = "始终使用浅色主题",
         icon = MaterialIcons.Filled.Light_mode
     ),
     ThemeModeOption(
-        mode = ThemeMode.Dark,
+        mode = ThemeMode.DARK,
         title = "深色模式",
         description = "始终使用深色主题",
         icon = MaterialIcons.Filled.Dark_mode
@@ -174,7 +174,7 @@ private fun ThemeModeOptionRow(
 private fun ThemeModeSettingsLightPreview() {
     WhatToEatPreviewTheme {
         ThemeModeSettings(
-            themeMode = ThemeMode.Light,
+            themeMode = ThemeMode.LIGHT,
             onThemeModeChange = {}
         )
     }
@@ -185,7 +185,7 @@ private fun ThemeModeSettingsLightPreview() {
 private fun ThemeModeSettingsDarkPreview() {
     WhatToEatPreviewTheme(darkTheme = true) {
         ThemeModeSettings(
-            themeMode = ThemeMode.Dark,
+            themeMode = ThemeMode.DARK,
             onThemeModeChange = {}
         )
     }

@@ -110,14 +110,14 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 enum class ThemeMode {
-    System,
-    Light,
-    Dark;
+    SYSTEM,
+    LIGHT,
+    DARK;
 
     fun isDark(systemInDarkTheme: Boolean): Boolean = when (this) {
-        System -> systemInDarkTheme
-        Light -> false
-        Dark -> true
+        SYSTEM -> systemInDarkTheme
+        LIGHT -> false
+        DARK -> true
     }
 }
 
@@ -176,7 +176,7 @@ object WteTheme {
 
 @Composable
 fun WhatToEatTheme(
-    themeMode: ThemeMode = ThemeMode.System,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     language: Language = Language.DEFAULT,
     systemInDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
@@ -215,7 +215,7 @@ fun WhatToEatPreviewTheme(
     content: @Composable () -> Unit
 ) {
     WhatToEatTheme(
-        themeMode = if(darkTheme) ThemeMode.Dark else ThemeMode.Light,
+        themeMode = if(darkTheme) ThemeMode.DARK else ThemeMode.LIGHT,
         language = language,
         systemInDarkTheme = false,
         content = content

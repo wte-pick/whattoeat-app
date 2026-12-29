@@ -14,9 +14,9 @@ class SettingsPreferences(
 
     @OptIn(ExperimentalSettingsApi::class)
     val themeModeFlow = settings
-        .getStringFlow(THEME_MODE, ThemeMode.System.name)
+        .getStringFlow(THEME_MODE, ThemeMode.SYSTEM.name)
         .map { storedThemeModeName ->
-            ThemeMode.entries.firstOrNull { it.name == storedThemeModeName } ?: ThemeMode.System
+            ThemeMode.entries.firstOrNull { it.name == storedThemeModeName } ?: ThemeMode.SYSTEM
         }
 
     fun saveThemeMode(themeMode: ThemeMode) {
