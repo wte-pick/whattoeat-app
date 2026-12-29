@@ -1,7 +1,7 @@
 package com.rubp.whattoeat.core.theme.language
 
 sealed interface WteStrings {
-    val main: MainStrings
+    val app: AppStrings
     val core: CoreStrings
     val home: HomeStrings
     val food: FoodStrings
@@ -11,12 +11,24 @@ sealed interface WteStrings {
     val other: OtherStrings
 }
 
-interface MainStrings {
 
+interface AppStrings {
+    val homeTab: String
+    val settingsTab: String
+    val fileLoggingUnavailable: String
+    val unexpectedErrorTitle: String
+    val unexpectedErrorMessage: String
+    val gotIt: String
 }
 
 interface CoreStrings {
-
+    val confirm: String
+    val dismiss: String
+    val save: String
+    val retry: String
+    val back: String
+    val more: String
+    val dismissSnackbar: String
 }
 
 interface HomeStrings {
