@@ -164,7 +164,7 @@ fun CardButton(
             if(isNavigable){
                 Icon( //  >
                     imageVector = MaterialIcons.Filled.Arrow_forward,
-                    contentDescription = "点击跳转",
+                    contentDescription = null,
                     modifier = Modifier.size(24.dp)
                 )
             }

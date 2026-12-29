@@ -154,7 +154,7 @@ private fun FoodChooseContent(
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear,
-                                contentDescription = "清除"
+                                contentDescription = null
                             )
                         }
                     ) { onClickClear() }
@@ -164,7 +164,7 @@ private fun FoodChooseContent(
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Block,
-                                contentDescription = "忽略"
+                                contentDescription = null
                             )
                         }
                     ) { onClickIgnore() }
@@ -174,7 +174,7 @@ private fun FoodChooseContent(
                         icon = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear_all,
-                                contentDescription = "恢复全部"
+                                contentDescription = null
                             )
                         }
                     ) { onClickClearIgnore() }

@@ -108,7 +108,7 @@ private fun AppInfo(
             icon = {
                 Icon(
                     imageVector = GitHubIcon,
-                    contentDescription = "跳转至github仓库",
+                    contentDescription = null,
                     modifier = Modifier.size(36.dp)
                 )
             }
