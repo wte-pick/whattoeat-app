@@ -113,7 +113,7 @@ private fun AppInfo(
                 )
             }
         ){
-            uriHandler.openUri("https://github.com/RuBP-cmd/WhatToEat2")
+            uriHandler.openUri("https://github.com/wte-pick/whattoeat-app")
         }
         CardButton(
             title = "查看日志",
