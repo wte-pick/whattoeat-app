@@ -18,7 +18,17 @@ object WteEnglishStrings : WteStrings {
         override val more = "More"
         override val dismissSnackbar = "Dismiss"
     }
-    override val home = object : HomeStrings { }
+    override val home = object : HomeStrings {
+        override val foodChooseTitle = "What to Eat Today"
+        override val foodChooseSubtitle = "Pick a random item from your current list"
+        override val foodChooseButton = "Start Picking"
+        override val practicalWebsitesTitle = "Useful Websites"
+        override val practicalWebsitesSubtitle = "Quick access to common services and tools"
+        override val speedTestTitle = "Speed Test"
+        override val speedTestSubtitle = "Check your current campus network speed"
+        override val otherTitle = "Other"
+        override val otherSubtitle = "Explore other features"
+    }
     override val food = object : FoodStrings { }
     override val websites = object : WebsitesStrings { }
     override val logs = object : LogsStrings { }

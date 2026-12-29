@@ -32,7 +32,15 @@ interface CoreStrings {
 }
 
 interface HomeStrings {
-
+    val foodChooseTitle: String
+    val foodChooseSubtitle: String
+    val foodChooseButton: String
+    val practicalWebsitesTitle: String
+    val practicalWebsitesSubtitle: String
+    val speedTestTitle: String
+    val speedTestSubtitle: String
+    val otherTitle: String
+    val otherSubtitle: String
 }
 
 interface FoodStrings {

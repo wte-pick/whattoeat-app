@@ -18,7 +18,17 @@ object WteChineseStrings : WteStrings {
         override val more = "更多"
         override val dismissSnackbar = "关闭提示"
     }
-    override val home = object : HomeStrings { }
+    override val home = object : HomeStrings {
+        override val foodChooseTitle = "今天吃什么"
+        override val foodChooseSubtitle = "从当前清单中随机抽取一项"
+        override val foodChooseButton = "开始抽取"
+        override val practicalWebsitesTitle = "实用网站"
+        override val practicalWebsitesSubtitle = "查看常用服务与工具入口"
+        override val speedTestTitle = "测网速"
+        override val speedTestSubtitle = "检查当前校园网络速度"
+        override val otherTitle = "其他"
+        override val otherSubtitle = "查看其他功能"
+    }
     override val food = object : FoodStrings { }
     override val websites = object : WebsitesStrings { }
     override val logs = object : LogsStrings { }
