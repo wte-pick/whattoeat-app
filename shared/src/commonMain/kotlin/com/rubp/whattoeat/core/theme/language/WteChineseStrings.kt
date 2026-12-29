@@ -13,6 +13,7 @@ object WteChineseStrings : WteStrings {
         override val confirm = "确定"
         override val dismiss = "取消"
         override val save = "保存"
+        override val error = "TAT，遇到了一点错误..."
         override val retry = "重试"
         override val back = "返回"
         override val more = "更多"

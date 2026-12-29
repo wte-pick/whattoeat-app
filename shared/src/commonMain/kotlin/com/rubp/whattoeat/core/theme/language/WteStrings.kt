@@ -25,6 +25,7 @@ interface CoreStrings {
     val confirm: String
     val dismiss: String
     val save: String
+    val error: String
     val retry: String
     val back: String
     val more: String

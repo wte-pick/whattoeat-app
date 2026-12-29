@@ -13,6 +13,7 @@ object WteEnglishStrings : WteStrings {
         override val confirm = "Confirm"
         override val dismiss = "Cancel"
         override val save = "Save"
+        override val error = "TAT, something went wrong..."
         override val retry = "Retry"
         override val back = "Back"
         override val more = "More"

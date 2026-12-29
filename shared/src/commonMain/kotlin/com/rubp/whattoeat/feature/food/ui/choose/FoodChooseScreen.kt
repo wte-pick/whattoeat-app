@@ -103,7 +103,6 @@ private fun FoodChooseContent(
         ) {
             if (state is FoodDataState.Error) {
                 WteErrorPanel(
-                    message = "TAT，遇到了一点错误...",
                     modifier = Modifier.align(Alignment.Center),
                     retry = retry
                 )

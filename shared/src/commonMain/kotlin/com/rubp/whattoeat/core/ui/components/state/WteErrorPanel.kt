@@ -18,8 +18,8 @@ import com.rubp.whattoeat.core.ui.components.button.WteSecondaryButton
 
 @Composable
 fun WteErrorPanel(
-    message: String,
     modifier: Modifier = Modifier,
+    message: String = "TAT，遇到了一点错误...",
     retryText: String = "重试",
     retry: () -> Unit
 ) {
