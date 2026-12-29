@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
 import com.rubp.whattoeat.core.ui.async.UiTaskRunner
 import com.rubp.whattoeat.core.ui.components.WteTopBar
-import com.rubp.whattoeat.core.ui.components.button.CardButton
+import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import androidx.compose.foundation.lazy.items
 import com.rubp.whattoeat.core.ui.feedback.LocalUiFeedback
 import com.rubp.whattoeat.feature.websites.model.practicalWebsites
@@ -91,7 +91,7 @@ private fun PracticalWebsiteContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             items(practicalWebsites) { item ->
-                CardButton(
+                WteCardButton(
                     title = item.title,
                     subtitle = item.subtitle,
                     modifier = modifier,

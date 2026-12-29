@@ -24,7 +24,7 @@ import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Description
 import com.rubp.whattoeat.BuildKonfig
 import com.rubp.whattoeat.app.ui.MainBottomBarSpacer
-import com.rubp.whattoeat.core.ui.components.button.CardButton
+import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.ui.icons.GitHubIcon
 import com.rubp.whattoeat.core.theme.ThemeMode
@@ -102,8 +102,9 @@ private fun AppInfo(
             text = "软件信息",
             style = MaterialTheme.typography.titleMedium
         )
-        CardButton(
+        WteCardButton(
             title = "关于本程序",
+            modifier = Modifier.fillMaxWidth(),
             subtitle = "版本号：${BuildKonfig.VERSION_NAME}",
             icon = {
                 Icon(
@@ -115,8 +116,9 @@ private fun AppInfo(
         ){
             uriHandler.openUri("https://github.com/wte-pick/whattoeat-app")
         }
-        CardButton(
+        WteCardButton(
             title = "查看日志",
+            modifier = Modifier.fillMaxWidth(),
             subtitle = "查看本机保存的错误日志",
             icon = {
                 Icon(

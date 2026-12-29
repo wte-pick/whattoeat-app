@@ -29,7 +29,7 @@ import com.composables.icons.materialicons.filled.Clear
 import com.composables.icons.materialicons.filled.Clear_all
 import com.composables.icons.materialicons.filled.Edit
 import com.rubp.whattoeat.core.ui.components.WteTopBar
-import com.rubp.whattoeat.core.ui.components.button.CardButton
+import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.button.WteCircleIconButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
@@ -148,7 +148,7 @@ private fun FoodChooseContent(
                         modifier = modifier,
                         onClick = onClickRandomFood
                     )
-                    CardButton(
+                    WteCardButton(
                         text = "清除",
                         modifier = modifier,
                         icon = {
@@ -158,7 +158,7 @@ private fun FoodChooseContent(
                             )
                         }
                     ) { onClickClear() }
-                    CardButton(
+                    WteCardButton(
                         text = "忽略",
                         modifier = modifier,
                         icon = {
@@ -168,7 +168,7 @@ private fun FoodChooseContent(
                             )
                         }
                     ) { onClickIgnore() }
-                    CardButton(
+                    WteCardButton(
                         text = "恢复全部",
                         modifier = modifier,
                         icon = {

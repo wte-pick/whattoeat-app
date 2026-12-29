@@ -31,7 +31,7 @@ import com.rubp.whattoeat.core.ui.async.UiTaskRunner
 import com.rubp.whattoeat.core.ui.clipboard.getPlainText
 import com.rubp.whattoeat.core.ui.clipboard.setPlainText
 import com.rubp.whattoeat.core.ui.components.WteTopBar
-import com.rubp.whattoeat.core.ui.components.button.MenuButton
+import com.rubp.whattoeat.core.ui.components.button.WteMenuButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.button.WteSecondaryButton
 import com.rubp.whattoeat.core.ui.components.state.WteErrorPanel
@@ -133,18 +133,18 @@ private fun FoodEditContent(
         topBar = {
             WteTopBar(onReturnToFoodChoose, "编辑清单"){ closeMenu ->
                 if (!isError) {
-                    MenuButton("新建表格"){ closeMenu(); editDialogState = EditDialogState.CreateTable }
+                    WteMenuButton("新建表格"){ closeMenu(); editDialogState = EditDialogState.CreateTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("重命名表格"){ closeMenu(); editDialogState = EditDialogState.RenameTable }
+                    WteMenuButton("重命名表格"){ closeMenu(); editDialogState = EditDialogState.RenameTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("删除表格"){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
+                    WteMenuButton("删除表格"){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("导入表格"){ closeMenu(); onImportTable() }
+                    WteMenuButton("导入表格"){ closeMenu(); onImportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    MenuButton("导出表格"){ closeMenu(); onExportTable() }
+                    WteMenuButton("导出表格"){ closeMenu(); onExportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
                 }
-                MenuButton("帮助"){ closeMenu(); editDialogState = EditDialogState.Help }
+                WteMenuButton("帮助"){ closeMenu(); editDialogState = EditDialogState.Help }
             }
         },
     ) { paddingValues ->

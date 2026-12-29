@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.app.ui.MainBottomBarSpacer
-import com.rubp.whattoeat.core.ui.components.button.CardButton
+import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
@@ -134,21 +134,21 @@ private fun SecondaryActionsCard(
             .widthIn(max = 600.dp)
             .fillMaxWidth()
     ) {
-        CardButton(
+        WteCardButton(
             title = "实用网站",
             subtitle = "查看常用服务与工具入口",
             modifier = Modifier.fillMaxWidth(),
             onClick = onNavigateToPracticalWebsite
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
-        CardButton(
+        WteCardButton(
             title = "测网速",
             subtitle = "检查当前校园网络速度",
             modifier = Modifier.fillMaxWidth(),
             onClick = onOpenSpeedTest
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
-        CardButton(
+        WteCardButton(
             title = "其他",
             subtitle = "查看其他功能",
             modifier = Modifier.fillMaxWidth(),
