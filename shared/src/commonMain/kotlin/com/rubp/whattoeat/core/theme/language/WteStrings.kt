@@ -108,7 +108,15 @@ interface WebsitesStrings {
 }
 
 interface LogsStrings {
-
+    val title: String
+    val loadError: String
+    val refresh: String
+    val empty: String
+    val emptyFile: String
+    fun fileMeta(fileName: String, sizeBytes: Long): String
+    fun recordTitle(number: Int): String
+    val copyLog: String
+    val copySuccess: String
 }
 
 interface SettingsStrings {

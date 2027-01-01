@@ -86,7 +86,18 @@ object WteEnglishStrings : WteStrings {
         }
     }
     override val websites = object : WebsitesStrings { }
-    override val logs = object : LogsStrings { }
+    override val logs = object : LogsStrings {
+        override val title = "Logs"
+        override val loadError = "Failed to load logs. Please refresh and try again."
+        override val refresh = "Refresh"
+        override val empty = "No logs yet"
+        override val emptyFile = "No logs in this file"
+        override fun fileMeta(fileName: String, sizeBytes: Long) =
+            if (sizeBytes == 1L) "$fileName · 1 byte" else "$fileName · $sizeBytes bytes"
+        override fun recordTitle(number: Int) = "Log #$number"
+        override val copyLog = "Copy log"
+        override val copySuccess = "Log copied"
+    }
     override val settings = object : SettingsStrings {
         override val themeTitle = "Theme"
         override val themeSubtitle = "Choose the theme mode for What To Eat"

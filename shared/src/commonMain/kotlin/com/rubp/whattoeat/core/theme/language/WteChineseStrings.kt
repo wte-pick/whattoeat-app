@@ -86,7 +86,17 @@ object WteChineseStrings : WteStrings {
         }
     }
     override val websites = object : WebsitesStrings { }
-    override val logs = object : LogsStrings { }
+    override val logs = object : LogsStrings {
+        override val title = "日志"
+        override val loadError = "日志读取失败，请刷新重试"
+        override val refresh = "刷新"
+        override val empty = "暂无日志"
+        override val emptyFile = "此文件暂无日志"
+        override fun fileMeta(fileName: String, sizeBytes: Long) = "$fileName · $sizeBytes 字节"
+        override fun recordTitle(number: Int) = "日志 $number"
+        override val copyLog = "复制日志"
+        override val copySuccess = "日志已复制"
+    }
     override val settings = object : SettingsStrings {
         override val themeTitle = "主题设置"
         override val themeSubtitle = "选择 What To Eat 的主题模式"
