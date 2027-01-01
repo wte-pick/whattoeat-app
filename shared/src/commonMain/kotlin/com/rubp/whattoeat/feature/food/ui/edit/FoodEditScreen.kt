@@ -59,9 +59,8 @@ fun FoodEditScreen(
         UiTaskRunner(
             scope = scope,
             tag = "FoodEditScreen",
-            recorder = recorder,
-            onMessage = feedback::showMessage,
-            onError = feedback::showError
+            feedback = feedback,
+            recorder = recorder
         )
     }
     val clipboard = LocalClipboard.current

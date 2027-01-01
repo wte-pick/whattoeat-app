@@ -4,4 +4,4 @@ import com.rubp.whattoeat.core.domain.exception.BusinessException
 
 class FoodNotFoundException(
     val id: Long
-) : BusinessException("该食物已不存在")
+) : BusinessException({ it.food.foodNotFound })

@@ -12,11 +12,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.app.logging.LoggingInitializationException
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.dialog.WteConfirmDialog
 import com.rubp.whattoeat.core.ui.components.snackbar.WteSnackbar
 import com.rubp.whattoeat.core.ui.feedback.LocalUiFeedback
@@ -33,8 +35,12 @@ fun WteFeedbackHost(
     val snackbarHostState = remember(feedback) { SnackbarHostState() }
     var showDialog by remember { mutableStateOf(false) }
 
+    val strings by rememberUpdatedState(WteTheme.strings)
+    val appStrings = strings.app
+
     LaunchedEffect(feedback.messageSharedFlow) {
-        feedback.messageSharedFlow.collectLatest { message ->
+        feedback.messageSharedFlow.collectLatest { messageProvider ->
+            val message = messageProvider(strings)
             snackbarHostState.showSnackbar(message)
         }
     }
@@ -48,7 +54,7 @@ fun WteFeedbackHost(
     LaunchedEffect(logInitException) {
         if (logInitException != null) {
             snackbarHostState.showSnackbar(
-                message = "文件日志不可用，本次运行无法保存日志文件，其他功能仍可使用。"
+                message = strings.app.fileLoggingUnavailable
             )
         }
     }
@@ -60,11 +66,11 @@ fun WteFeedbackHost(
 
         if(showDialog) {
             WteConfirmDialog(
-                title = "未预期的错误",
-                message = "哦不，遇到了一个未预期的错误或是一个当前无法处理的异常",
+                title = appStrings.unexpectedErrorTitle,
+                message = appStrings.unexpectedErrorMessage,
 //                message = "哦不，遇到了一个未预期的错误。您可以点击“确定”上传最近的日志，帮助我们排查并修复问题。" +
 //                        "日志可能包含部分本地信息，您可以先查看日志，再决定是否上传。如果不想上传，点击“取消”即可。",
-                confirmText = "知道了",
+                confirmText = appStrings.gotIt,
                 onConfirm = { showDialog = false },
                 onDismiss = { showDialog = false }
             )

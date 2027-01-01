@@ -44,9 +44,8 @@ fun PracticalWebsiteScreen(
         UiTaskRunner(
             scope = scope,
             tag = "PracticalWebsiteScreen",
-            recorder = recorder,
-            onMessage = feedback::showMessage,
-            onError = feedback::showError
+            feedback = feedback,
+            recorder = recorder
         )
     }
 

@@ -22,20 +22,19 @@ class SettingsViewModel(
 
     private val handler = UiFlowHandler(
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage
+        feedback = feedback,
+        recorder = recorder
     )
     private val runner = UiTaskRunner(
         scope = viewModelScope,
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage,
-        onError = feedback::showError
+        feedback = feedback,
+        recorder = recorder
     )
 
     val themeModeStateFlow: StateFlow<ThemeMode> = handler.asReadValue(
         flow = settingsRepository.themeModeFlow,
-        errorMessage = "主题设置不可用",
+        errorMessageProvider = { it.settings.themeUnavailable },
         errorLogMessage = "Failed to observe theme mode"
     ).stateIn(
         scope = viewModelScope,

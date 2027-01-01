@@ -3,6 +3,7 @@ package com.rubp.whattoeat.feature.food.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
+import com.rubp.whattoeat.core.theme.language.WteStrings
 import com.rubp.whattoeat.core.ui.async.ReadState
 import com.rubp.whattoeat.core.ui.feedback.UiFeedback
 import com.rubp.whattoeat.core.ui.async.UiFlowHandler
@@ -50,15 +51,14 @@ class FoodViewModel(
     private val tag = "FoodViewModel"
     private val handler = UiFlowHandler(
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage
+        feedback = feedback,
+        recorder = recorder
     )
     private val runner = UiTaskRunner(
         scope = viewModelScope,
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage,
-        onError = feedback::showError
+        feedback = feedback,
+        recorder = recorder
     )
 
     private val selectionIdStateFlow: MutableStateFlow<FoodSelectionIdState> =
@@ -123,8 +123,8 @@ class FoodViewModel(
     }
 
     fun deleteFoodById(id: Long) = launchLocked(
+        successMessageProvider = { it.food.deleteFoodSuccess },
         errorLogMessage = "Failed to delete food: foodId=$id",
-        successMessage = "删除成功"
     ) {
         if (foodRepository.deleteById(id) == 0) throw FoodNotFoundException(id)
         selectionIdStateFlow.update { current ->
@@ -154,8 +154,8 @@ class FoodViewModel(
     }
 
     fun ignoreChosenFood() = launchLocked(
-        errorLogMessage = "Failed to ignore selected food",
-        successMessage = "已忽略当前选择食物"
+        successMessageProvider = { it.food.ignoreChosenFoodSuccess },
+        errorLogMessage = "Failed to ignore selected food"
     ) {
         val selectionState = selectionIdStateFlow.value
         val id = (selectionState as? FoodSelectionIdState.Chosen)?.id ?: throw NoFoodSelectedException()
@@ -165,16 +165,16 @@ class FoodViewModel(
     }
 
     fun recoverAll() = launchLocked(
-        errorLogMessage = "Failed to restore all ignored foods",
-        successMessage = "已恢复所有被忽略的食物"
+        successMessageProvider = { it.food.recoverAllSuccess },
+        errorLogMessage = "Failed to restore all ignored foods"
     ) {
         val id = requireCurrentTableId()
         foodRepository.updateAllMarked(id, marked = true)
     }
 
     fun clearSelection() = launchLocked(
-        errorLogMessage = "Failed to clear food selection",
-        successMessage = "已清除当前选择"
+        successMessageProvider = { it.food.clearSelectionSuccess },
+        errorLogMessage = "Failed to clear food selection"
     ) {
         selectionIdStateFlow.value = FoodSelectionIdState.Idle
     }
@@ -183,8 +183,8 @@ class FoodViewModel(
     fun exportTable(
         onExport: suspend (String) -> Unit
     ) = launchLocked(
-        errorLogMessage = "Failed to export food table",
-        successMessage = "已导出json至剪贴板"
+        successMessageProvider = { it.food.exportTableSuccess },
+        errorLogMessage = "Failed to export food table"
     ) {
         val id = foodTableSelectionRepository.getFoodTableId() ?: throw NoTableSelectedException()
         val table = foodTableRepository.findByIdOnce(id) ?: throw FoodTableNotFoundException(id)
@@ -193,8 +193,8 @@ class FoodViewModel(
     }
 
     fun importTable(json: String) = launchLocked(
+        successMessageProvider = { it.food.importTableSuccess },
         errorLogMessage = "Failed to import food table",
-        successMessage = "已导入表格"
     ) {
 
         val foodTableDto = try {
@@ -241,8 +241,8 @@ class FoodViewModel(
     }
 
     fun deleteTable() = launchLocked(
-        errorLogMessage = "Failed to delete food table",
-        successMessage = "已删除表格"
+        successMessageProvider = { it.food.deleteTableSuccess },
+        errorLogMessage = "Failed to delete food table"
     ) {
         val id = requireCurrentTableId()
         val tables = foodTableRepository.findAllOnce()
@@ -342,11 +342,11 @@ class FoodViewModel(
         getCurrentTableIdOrNull() ?: throw NoTableSelectedException()
 
     private fun launchLocked(
-        successMessage: String? = null,
+        successMessageProvider: ((WteStrings) -> String)? = null,
         errorLogMessage: String,
         action: suspend () -> Unit
     ) = runner.launch(
-        successMessage = successMessage,
+        successMessageProvider = successMessageProvider,
         errorLogMessage = errorLogMessage
     ) {
         mutex.withLock {

@@ -2,6 +2,8 @@ package com.rubp.whattoeat.core.ui.async
 
 import co.touchlab.kermit.Logger
 import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
+import com.rubp.whattoeat.core.theme.language.WteStrings
+import com.rubp.whattoeat.core.ui.feedback.UiFeedback
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -9,28 +11,27 @@ import kotlinx.coroutines.flow.onStart
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * 将读取失败转换为 UI 状态或反馈，并对继续外抛的严重错误去重记录。
+ * 统一处理只读 [Flow] 的上游异常：
+ * - [Exception]：记录日志，按方法转为 [ReadState.Error] 或通过 [feedback] 提示，随后结束流（不自动重订阅）
+ * - [CancellationException] 直接重抛；其他 [Throwable] 去重记录后重抛
  *
- * @param tag 日志标签。
- * @param recorder 与全局回调共用的异常日志去重记录器。
- * @param onMessage 普通读取失败时发送用户提示的回调。
+ * @param tag 日志标签
+ * @param feedback 消息与错误反馈器（由 AppContainer 注入）
+ * @param recorder 异常日志去重记录器（由 AppContainer 注入）
  */
 class UiFlowHandler(
     tag: String,
-    private val recorder: DeduplicatingExceptionLogRecorder,
-    private val onMessage: suspend (String) -> Unit,
+    private val feedback: UiFeedback,
+    private val recorder: DeduplicatingExceptionLogRecorder
 ) {
     private val log = Logger.withTag(tag)
 
     /**
-     * 将原始 Flow 转换为 [ReadState]，并记录上游读取异常。
+     * 将 [flow] 转为 [ReadState]：开始发射 [ReadState.Loading]，正常值映射为 [ReadState.Success]，
+     * 发生 [Exception] 时发射 [ReadState.Error]（不触发 [feedback]）。
      *
-     * 每次收集开始时发射 [ReadState.Loading]，成功读取的值映射为 [ReadState.Success]。
-     * 上游抛出普通 [Exception] 时记录日志并发射 [ReadState.Error]，随后当前流正常结束。
-     * 本方法不自动重新订阅，也不发送提示消息；错误状态由调用方展示。
-     * [CancellationException] 直接传播；其他 [Throwable] 记录日志后继续抛出。
-     *
-     * @param errorLogMessage 读取时发生异常/错误（除开协程取消）时记录的错误日志描述
+     * @param flow 待观察的原始数据流
+     * @param errorLogMessage 读取发生异常/错误时的日志描述（英文）
      */
     fun <T> asReadState(
         flow: Flow<T>,
@@ -42,7 +43,7 @@ class UiFlowHandler(
             emit(ReadState.Loading)
         }.catch { cause ->
             when(cause) {
-                is CancellationException -> throw cause // 取消协程的信号
+                is CancellationException -> throw cause // 协程取消的信号
                 is Exception -> {
                     log.e(cause) { errorLogMessage }
                     emit(ReadState.Error(cause))
@@ -60,26 +61,22 @@ class UiFlowHandler(
         }
 
     /**
-     * 保留原始 Flow 的值类型，仅处理上游读取异常。
+     * 保留 [flow] 原始值类型，发生 [Exception] 时通过 [feedback] 发送 [errorMessageProvider] 提供的提示。
      *
-     * 上游抛出普通 [Exception] 时记录日志，并通过消息回调发送 [errorMessage]；
-     * 随后当前流正常结束，不发射替代值，也不自动重新订阅。
-     * [CancellationException] 直接传播；其他 [Throwable] 记录日志后继续抛出。
-     *
-     * @param flow 要观察的原始数据流。
-     * @param errorMessage 读取失败时传给消息回调的用户提示文本。
-     * @param errorLogMessage 读取失败时记录的开发者日志描述。
+     * @param flow 待观察的原始数据流
+     * @param errorMessageProvider 读取失败时的提示文案
+     * @param errorLogMessage 读取发生异常/错误时的日志描述（英文）
      */
     fun <T> asReadValue(
         flow: Flow<T>,
-        errorMessage: String,
+        errorMessageProvider: (WteStrings) -> String,
         errorLogMessage: String
     ): Flow<T> = flow.catch { cause ->
         when (cause) {
-            is CancellationException -> throw cause // 取消协程的信号
+            is CancellationException -> throw cause // 协程取消的信号
             is Exception -> {
                 log.e(cause) { errorLogMessage }
-                onMessage(errorMessage)
+                feedback.showMessage(errorMessageProvider)
             }
             else -> {
                 try {

@@ -1,5 +1,7 @@
 package com.rubp.whattoeat.core.domain.exception
 
+import com.rubp.whattoeat.core.theme.language.WteStrings
+
 abstract class BusinessException(
-    override val message: String
-) : Exception(message)
+    val messageProvider: (WteStrings) -> String
+): Exception()

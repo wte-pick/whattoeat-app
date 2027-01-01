@@ -30,15 +30,14 @@ class LogViewModel(
     private val requestStateFlow = MutableStateFlow(ReadRequest())
     private val handler = UiFlowHandler(
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage
+        feedback = feedback,
+        recorder = recorder
     )
     private val runner = UiTaskRunner(
         scope = viewModelScope,
         tag = tag,
-        recorder = recorder,
-        onMessage = feedback::showMessage,
-        onError = feedback::showError
+        feedback = feedback,
+        recorder = recorder
     )
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -63,7 +62,7 @@ class LogViewModel(
 
 
     fun copyLog(content: String, copyToClipboard: suspend (String) -> Unit) = runner.launch(
-        successMessage = "日志已复制",
+        successMessageProvider = { it.logs.copySuccess },
         errorLogMessage = "Failed to copy log record"
     ) {
         copyToClipboard(content)
