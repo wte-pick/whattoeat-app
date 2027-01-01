@@ -59,7 +59,7 @@ fun FoodChooseScreen(
         onClickRandomFood = { foodViewModel.chosenRandomFood() },
         onClickClear = foodViewModel::clearSelection,
         onClickIgnore = foodViewModel::ignoreChosenFood,
-        onClickClearIgnore = foodViewModel::recoverAll
+        onClickClearIgnore = foodViewModel::restoreAll
     )
 }
 
@@ -171,7 +171,7 @@ private fun FoodChooseContent(
                         }
                     ) { onClickIgnore() }
                     WteCardButton(
-                        text = foodChooseStrings.recoverAll,
+                        text = foodChooseStrings.restoreAll,
                         modifier = modifier,
                         icon = {
                             Icon(

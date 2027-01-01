@@ -164,8 +164,8 @@ class FoodViewModel(
         if (update == 0) throw FoodNotFoundException(id)
     }
 
-    fun recoverAll() = launchLocked(
-        successMessageProvider = { it.food.recoverAllSuccess },
+    fun restoreAll() = launchLocked(
+        successMessageProvider = { it.food.restoreAllSuccess },
         errorLogMessage = "Failed to restore all ignored foods"
     ) {
         val id = requireCurrentTableId()

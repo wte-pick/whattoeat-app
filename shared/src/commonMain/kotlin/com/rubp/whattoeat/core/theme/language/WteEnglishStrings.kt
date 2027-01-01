@@ -33,7 +33,7 @@ object WteEnglishStrings : WteStrings {
     override val food = object : FoodStrings {
         override val deleteFoodSuccess = "Deleted"
         override val ignoreChosenFoodSuccess = "Ignored current pick"
-        override val recoverAllSuccess = "Restored all ignored foods"
+        override val restoreAllSuccess = "Restored all ignored foods"
         override val clearSelectionSuccess = "Cleared current selection"
         override val exportTableSuccess = "Exported JSON to clipboard"
         override val importTableSuccess = "Table imported"
@@ -55,7 +55,7 @@ object WteEnglishStrings : WteStrings {
             override val query = "Pick"
             override val clear = "Clear"
             override val ignore = "Ignore"
-            override val recoverAll = "Restore All"
+            override val restoreAll = "Restore All"
             override val edit = "Edit"
         }
         override val edit = object : FoodStrings.FoodEditStrings {

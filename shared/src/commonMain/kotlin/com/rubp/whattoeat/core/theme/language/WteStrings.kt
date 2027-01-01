@@ -50,7 +50,7 @@ interface FoodStrings {
 
     val deleteFoodSuccess: String
     val ignoreChosenFoodSuccess: String
-    val recoverAllSuccess: String
+    val restoreAllSuccess: String
     val clearSelectionSuccess: String
     val exportTableSuccess: String
     val importTableSuccess: String
@@ -72,7 +72,7 @@ interface FoodStrings {
         val query: String
         val clear: String
         val ignore: String
-        val recoverAll: String
+        val restoreAll: String
         val edit: String
     }
     interface FoodEditStrings {

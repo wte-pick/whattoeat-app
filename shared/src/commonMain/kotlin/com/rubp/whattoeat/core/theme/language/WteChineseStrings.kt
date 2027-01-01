@@ -33,7 +33,7 @@ object WteChineseStrings : WteStrings {
     override val food = object : FoodStrings {
         override val deleteFoodSuccess = "删除成功"
         override val ignoreChosenFoodSuccess = "已忽略当前选择食物"
-        override val recoverAllSuccess = "已恢复所有被忽略的食物"
+        override val restoreAllSuccess = "已恢复所有被忽略的食物"
         override val clearSelectionSuccess = "已清除当前选择"
         override val exportTableSuccess = "已导出json至剪贴板"
         override val importTableSuccess = "已导入表格"
@@ -55,7 +55,7 @@ object WteChineseStrings : WteStrings {
             override val query = "查询"
             override val clear = "清除"
             override val ignore = "忽略"
-            override val recoverAll = "恢复全部"
+            override val restoreAll = "恢复全部"
             override val edit = "编辑"
         }
         override val edit = object : FoodStrings.FoodEditStrings {
