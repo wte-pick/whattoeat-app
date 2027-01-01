@@ -86,13 +86,15 @@ private fun HomeHeader() {
  */
 @Composable
 private fun PrimaryActionCard(onClick: () -> Unit) {
+    val homeStrings = WteTheme.strings.home
+
     WtePaperCard(
         modifier = Modifier
             .widthIn(max = 600.dp)
             .fillMaxWidth()
     ) {
         Text(
-            text = "今天吃什么",
+            text = homeStrings.foodChooseTitle,
             modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.headlineSmall,
@@ -100,14 +102,14 @@ private fun PrimaryActionCard(onClick: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Text(
-            text = "从当前清单中随机抽取一项",
+            text = homeStrings.foodChooseSubtitle,
             modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center
         )
         WtePrimaryButton(
-            text = "开始抽取",
+            text = homeStrings.foodChooseButton,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
@@ -129,28 +131,30 @@ private fun SecondaryActionsCard(
     onOpenSpeedTest: () -> Unit,
     onNavigateToOther: () -> Unit
 ) {
+    val homeStrings = WteTheme.strings.home
+
     WtePaperCard(
         modifier = Modifier
             .widthIn(max = 600.dp)
             .fillMaxWidth()
     ) {
         WteCardButton(
-            title = "实用网站",
-            subtitle = "查看常用服务与工具入口",
+            title = homeStrings.practicalWebsitesTitle,
+            subtitle = homeStrings.practicalWebsitesSubtitle,
             modifier = Modifier.fillMaxWidth(),
             onClick = onNavigateToPracticalWebsite
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
         WteCardButton(
-            title = "测网速",
-            subtitle = "检查当前校园网络速度",
+            title = homeStrings.speedTestTitle,
+            subtitle = homeStrings.speedTestSubtitle,
             modifier = Modifier.fillMaxWidth(),
             onClick = onOpenSpeedTest
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
         WteCardButton(
-            title = "其他",
-            subtitle = "查看其他功能",
+            title = homeStrings.otherTitle,
+            subtitle = homeStrings.otherSubtitle,
             modifier = Modifier.fillMaxWidth(),
             onClick = onNavigateToOther
         )
