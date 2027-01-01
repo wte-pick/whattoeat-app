@@ -34,6 +34,7 @@ import com.rubp.whattoeat.core.ui.components.button.WteCircleIconButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.state.WteErrorPanel
 import com.rubp.whattoeat.feature.food.data.entity.Food
 import com.rubp.whattoeat.feature.food.data.entity.FoodTable
@@ -74,8 +75,10 @@ private fun FoodChooseContent(
     onClickIgnore: () -> Unit,
     onClickClearIgnore: () -> Unit
 ) {
+    val foodChooseStrings = WteTheme.strings.food.choose
+
     Scaffold(
-        topBar = { WteTopBar(onReturnToHome, "选择食物") },
+        topBar = { WteTopBar(onReturnToHome, foodChooseStrings.title) },
     ) { paddingValues ->
 
         val tables = when (state) {
@@ -86,13 +89,13 @@ private fun FoodChooseContent(
         }
         val currentTable = (state as? FoodDataState.Selected)?.currentTable
         val resultMessage: String = when (state) {
-            FoodDataState.Loading -> "正在读取清单…"
-            is FoodDataState.Error -> "清单加载失败，请稍后重试"
-            is FoodDataState.NoTableSelected -> "请先选择一个表格"
+            FoodDataState.Loading -> foodChooseStrings.loading
+            is FoodDataState.Error -> foodChooseStrings.error
+            is FoodDataState.NoTableSelected -> foodChooseStrings.noTableSelected
             is FoodDataState.Selected -> when (val selectionState = state.selectionState) {
                 is FoodSelectionState.Chosen -> selectionState.food.name
-                FoodSelectionState.NoAvailableFood -> "没有可供选择的食物！"
-                FoodSelectionState.Idle -> "点击查询今天吃什么"
+                FoodSelectionState.NoAvailableFood -> foodChooseStrings.noAvailableFood
+                FoodSelectionState.Idle -> foodChooseStrings.idle
             }
         }
 
@@ -143,12 +146,12 @@ private fun FoodChooseContent(
                         .height(height)
 
                     WtePrimaryButton(
-                        text = "查询",
+                        text = foodChooseStrings.query,
                         modifier = modifier,
                         onClick = onClickRandomFood
                     )
                     WteCardButton(
-                        text = "清除",
+                        text = foodChooseStrings.clear,
                         modifier = modifier,
                         icon = {
                             Icon(
@@ -158,7 +161,7 @@ private fun FoodChooseContent(
                         }
                     ) { onClickClear() }
                     WteCardButton(
-                        text = "忽略",
+                        text = foodChooseStrings.ignore,
                         modifier = modifier,
                         icon = {
                             Icon(
@@ -168,7 +171,7 @@ private fun FoodChooseContent(
                         }
                     ) { onClickIgnore() }
                     WteCardButton(
-                        text = "恢复全部",
+                        text = foodChooseStrings.recoverAll,
                         modifier = modifier,
                         icon = {
                             Icon(
@@ -197,7 +200,7 @@ private fun FoodChooseContent(
             ) {
                 Icon(
                     imageVector = MaterialIcons.Filled.Edit,
-                    contentDescription = "编辑"
+                    contentDescription = foodChooseStrings.edit
                 )
             }
         }

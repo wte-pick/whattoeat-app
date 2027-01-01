@@ -27,6 +27,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Delete
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.WteLeftSwipeBox
 import com.rubp.whattoeat.feature.food.data.entity.Food
 import org.jetbrains.compose.resources.painterResource
@@ -44,6 +45,8 @@ internal fun FoodEditRow(
     onInputWeight: (Int) -> Unit,
     onDelete: () -> Unit
 ) {
+    val foodEditStrings = WteTheme.strings.food.edit
+
     var foodName by remember(food.id) { mutableStateOf(TextFieldValue(food.name)) }
     var foodWeight by remember(food.id) { mutableStateOf(TextFieldValue(food.weight.toString())) }
     val isWeightError = foodWeight.text.isNotEmpty() && foodWeight.text.toFoodWeightOrNull() == null
@@ -60,7 +63,7 @@ internal fun FoodEditRow(
                     contentColor = MaterialTheme.colorScheme.onErrorContainer
                 )
             ) {
-                Icon(MaterialIcons.Filled.Delete, contentDescription = "删除此行数据")
+                Icon(MaterialIcons.Filled.Delete, contentDescription = foodEditStrings.deleteFood)
             }
         }
     ) { foregroundModifier ->
@@ -81,7 +84,7 @@ internal fun FoodEditRow(
                                 if (food.marked) Res.drawable.filled_star
                                 else Res.drawable.outlined_star
                             ),
-                            contentDescription = "参选"
+                            contentDescription = foodEditStrings.marked
                         )
                     }
                 },
@@ -94,7 +97,7 @@ internal fun FoodEditRow(
                             onInputName(it.text)
                         },
                         shape = RoundedCornerShape(4.dp),
-                        placeholder = "请输入名称"
+                        placeholder = foodEditStrings.editFoodNameHint
                     )
                 },
                 weight = {
@@ -143,7 +146,7 @@ private fun FoodEditTextField(
         },
         isError = isError,
         supportingText = if (isError) {
-            { Text("请输入有效数字", color = MaterialTheme.colorScheme.error) }
+            { Text(WteTheme.strings.food.edit.editFoodWeightError, color = MaterialTheme.colorScheme.error) }
         } else null,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType)
     )

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.feature.food.data.entity.Food
 
 @Composable
@@ -47,6 +48,8 @@ fun FoodEditTable(
 
 @Composable
 private fun FoodTableHeader(modifier: Modifier = Modifier) {
+    val foodEditStrings = WteTheme.strings.food.edit
+
     val color = MaterialTheme.colorScheme.primary
     val style = MaterialTheme.typography.titleMedium
 
@@ -55,9 +58,9 @@ private fun FoodTableHeader(modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.surface)
             .heightIn(min = 36.dp)
             .padding(vertical = 4.dp),
-        selection = { Text("参选", color = color, style = style) },
-        name = { Text("名称", color = color, style = style) },
-        weight = { Text("权重", color = color, style = style) }
+        selection = { Text(foodEditStrings.selection, color = color, style = style) },
+        name = { Text(foodEditStrings.name, color = color, style = style) },
+        weight = { Text(foodEditStrings.weight, color = color, style = style) }
     )
 }
 

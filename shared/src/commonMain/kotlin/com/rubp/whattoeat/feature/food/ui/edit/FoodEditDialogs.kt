@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.outlined.Help
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.feature.food.data.entity.Food
 import com.rubp.whattoeat.feature.food.data.entity.FoodTable
 import com.rubp.whattoeat.core.ui.components.dialog.WteConfirmDialog
@@ -37,6 +38,8 @@ fun FoodEditDialogHandler(
     onDeleteFood: (Food) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val foodEditStrings = WteTheme.strings.food.edit
+
     when(dialogState){
         // 无对话框
         is EditDialogState.None -> return
@@ -44,8 +47,8 @@ fun FoodEditDialogHandler(
         // 弹出创建新表格对话框
         is EditDialogState.CreateTable -> {
             EditDialog(
-                title = "新建表格",
-                labelText = "表格名称",
+                title = foodEditStrings.createTable,
+                labelText = foodEditStrings.createTableLabel,
                 onConfirm = { name ->
                     onCreateTable(name)
                     onDismiss()
@@ -57,9 +60,9 @@ fun FoodEditDialogHandler(
         // 弹出修改表格对话框
         is EditDialogState.RenameTable -> {
             EditDialog(
-                title = "修改表格名称",
+                title = foodEditStrings.renameTable,
                 initialText = tableName,
-                labelText = "新的表格名称",
+                labelText = foodEditStrings.renameTableLabel,
                 onConfirm = { newName ->
                     currentTable?.let { onRenameTable(newName) }
                     onDismiss()
@@ -71,8 +74,8 @@ fun FoodEditDialogHandler(
         // 弹出删除表格对话框
         is EditDialogState.DeleteTable -> {
             WteConfirmDialog(
-                title = "删除表格",
-                message = "确认删除？",
+                title = foodEditStrings.deleteTable,
+                message = foodEditStrings.deleteTableMessage,
                 isDestructive = true,
                 onConfirm = {
                     onDeleteTable()
@@ -84,8 +87,8 @@ fun FoodEditDialogHandler(
 
         is EditDialogState.DeleteFood -> {
             WteConfirmDialog(
-                title = "删除菜品",
-                message = "确认删除？",
+                title = foodEditStrings.deleteFood,
+                message = foodEditStrings.deleteFoodMessage,
                 isDestructive = true,
                 onConfirm = {
                     onDeleteFood(dialogState.food)
@@ -123,19 +126,19 @@ fun FoodEditDialogHandler(
                                 imageVector = MaterialIcons.Outlined.Help,
                                 contentDescription = null
                             )
-                            Text("帮助")
+                            Text(foodEditStrings.help)
                         }
                         HorizontalDivider()
                         Text(
-                            text = "参选：点击星星可以开关是否选择该食物，未被选择的食物不会进入随机选择列表",
+                            text = foodEditStrings.helpSelectionMessage,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Text(
-                            text = "删除食物：对食物卡片向左滑动可以看到删除按钮",
+                            text = foodEditStrings.helpDeleteFoodMessage,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Text(
-                            text = "导入导出表格：导出表格时，会将内容复制到手机剪贴板上；导入表格时，会从手机剪贴板获取内容（因此您需要确保已经复制了别人发送给您的表格，才能正确导入）",
+                            text = foodEditStrings.helpImportAndExportTableMessage,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Row(
@@ -143,7 +146,7 @@ fun FoodEditDialogHandler(
                             horizontalArrangement = Arrangement.End
                         ){
                             TextButton(onClick = onDismiss){
-                                Text("知道了")
+                                Text(foodEditStrings.helpConfirm)
                             }
                         }
                     }

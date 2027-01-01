@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
+import com.rubp.whattoeat.core.theme.language.Language
 import com.rubp.whattoeat.core.ui.async.UiTaskRunner
 import com.rubp.whattoeat.core.ui.clipboard.getPlainText
 import com.rubp.whattoeat.core.ui.clipboard.setPlainText
@@ -115,6 +117,7 @@ private fun FoodEditContent(
     onInputName: (Food, String) -> Unit,
     onInputWeight: (Food, Int) -> Unit
 ) {
+    val foodEditStrings = WteTheme.strings.food.edit
     val tables = when (state) {
         is FoodDataState.Selected -> state.tables
         is FoodDataState.NoTableSelected -> state.tables
@@ -131,20 +134,20 @@ private fun FoodEditContent(
     Scaffold(
         modifier = modifier,
         topBar = {
-            WteTopBar(onReturnToFoodChoose, "编辑清单"){ closeMenu ->
+            WteTopBar(onReturnToFoodChoose, foodEditStrings.title){ closeMenu ->
                 if (!isError) {
-                    WteMenuButton("新建表格"){ closeMenu(); editDialogState = EditDialogState.CreateTable }
+                    WteMenuButton(foodEditStrings.createTable){ closeMenu(); editDialogState = EditDialogState.CreateTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    WteMenuButton("重命名表格"){ closeMenu(); editDialogState = EditDialogState.RenameTable }
+                    WteMenuButton(foodEditStrings.renameTable){ closeMenu(); editDialogState = EditDialogState.RenameTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    WteMenuButton("删除表格"){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
+                    WteMenuButton(foodEditStrings.deleteTable){ closeMenu(); editDialogState = EditDialogState.DeleteTable }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    WteMenuButton("导入表格"){ closeMenu(); onImportTable() }
+                    WteMenuButton(foodEditStrings.importTable){ closeMenu(); onImportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
-                    WteMenuButton("导出表格"){ closeMenu(); onExportTable() }
+                    WteMenuButton(foodEditStrings.exportTable){ closeMenu(); onExportTable() }
                     HorizontalDivider(thickness = Dp.Hairline)
                 }
-                WteMenuButton("帮助"){ closeMenu(); editDialogState = EditDialogState.Help }
+                WteMenuButton(foodEditStrings.help){ closeMenu(); editDialogState = EditDialogState.Help }
             }
         },
     ) { paddingValues ->
@@ -209,13 +212,13 @@ private fun FoodEditContent(
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                 ){
                     WtePrimaryButton(
-                        text = "添加新菜品",
+                        text = foodEditStrings.addFood,
                         modifier = Modifier
                             .weight(2f)
                             .height(48.dp)
                     ) { onAddFood() }
                     WteSecondaryButton(
-                        text = "保存",
+                        text = foodEditStrings.save,
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)

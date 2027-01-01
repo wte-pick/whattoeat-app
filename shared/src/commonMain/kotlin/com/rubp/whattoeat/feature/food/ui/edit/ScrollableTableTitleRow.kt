@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Add
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.feature.food.data.entity.FoodTable
 
 @Composable
@@ -52,10 +53,10 @@ fun ScrollableTableTitleRow(
             selected = false,
             onClick = onAddTable,
             text = {
-                Text("添加表格", style = MaterialTheme.typography.titleSmall)
+                Text(WteTheme.strings.food.edit.createTable, style = MaterialTheme.typography.titleSmall)
             },
             icon = {
-                Icon(MaterialIcons.Filled.Add, contentDescription = "添加表格")
+                Icon(MaterialIcons.Filled.Add, contentDescription = null)
             }
         )
     }
