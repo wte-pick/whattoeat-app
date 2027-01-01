@@ -14,13 +14,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.button.WteSecondaryButton
 
 @Composable
 fun WteErrorPanel(
     modifier: Modifier = Modifier,
-    message: String = "TAT，遇到了一点错误...",
-    retryText: String = "重试",
+    message: String = WteTheme.strings.core.error,
+    retryText: String = WteTheme.strings.core.retry,
     retry: () -> Unit
 ) {
     Column(

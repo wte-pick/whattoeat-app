@@ -80,7 +80,7 @@ fun WteSnackbar(
                     ) {
                         Icon(
                             imageVector = MaterialIcons.Filled.Close,
-                            contentDescription = "关闭提示"
+                            contentDescription = WteTheme.strings.core.dismissSnackbar
                         )
                     }
                 }

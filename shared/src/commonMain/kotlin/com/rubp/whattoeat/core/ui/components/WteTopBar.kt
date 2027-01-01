@@ -45,6 +45,8 @@ fun WteTopBar(
     title: String? = null,
     menu: (@Composable ColumnScope.(closeMenu: () -> Unit) -> Unit)? = null
 ){
+    val coreStrings = WteTheme.strings.core
+
     Surface(
         modifier = Modifier.fillMaxWidth(),
     ){
@@ -62,7 +64,7 @@ fun WteTopBar(
                 IconButton(onClickReturn){
                     Icon(
                         imageVector = MaterialIcons.Filled.Chevron_left,
-                        contentDescription = "返回",
+                        contentDescription = coreStrings.back,
                     )
                 }
 
@@ -85,7 +87,7 @@ fun WteTopBar(
                         IconButton({ isShowMenu = true }){
                             Icon(
                                 imageVector = MaterialIcons.Filled.More_vert,
-                                contentDescription = "更多",
+                                contentDescription = coreStrings.more,
                             )
                         }
                         // 锚定父容器Box

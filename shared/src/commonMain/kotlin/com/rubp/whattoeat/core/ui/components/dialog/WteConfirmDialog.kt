@@ -36,8 +36,8 @@ fun WteConfirmDialog(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
-    confirmText: String = "确定",
-    dismissText: String = "取消",
+    confirmText: String = WteTheme.strings.core.confirm,
+    dismissText: String = WteTheme.strings.core.dismiss,
     isDestructive: Boolean = false,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit

@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.rubp.whattoeat.core.theme.WteTheme
 
 @Composable
 fun EditDialog(
@@ -18,8 +19,8 @@ fun EditDialog(
     modifier: Modifier = Modifier,
     initialText: String = "",
     labelText: String? = null,
-    confirmText: String = "保存",
-    dismissText: String = "取消",
+    confirmText: String = WteTheme.strings.core.confirm,
+    dismissText: String = WteTheme.strings.core.dismiss,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit
 ){
