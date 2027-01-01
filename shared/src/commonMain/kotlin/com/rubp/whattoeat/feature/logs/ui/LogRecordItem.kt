@@ -31,6 +31,8 @@ internal fun LogRecordItem(
     onCopy: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val logsStrings = WteTheme.strings.logs
+
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.medium,
@@ -47,7 +49,7 @@ internal fun LogRecordItem(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "日志 $number",
+                    text = logsStrings.recordTitle(number),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -59,7 +61,7 @@ internal fun LogRecordItem(
                 ) {
                     Icon(
                         imageVector = MaterialIcons.Filled.Content_copy,
-                        contentDescription = "复制日志",
+                        contentDescription = logsStrings.copyLog,
                         modifier = Modifier.size(20.dp)
                     )
                 }

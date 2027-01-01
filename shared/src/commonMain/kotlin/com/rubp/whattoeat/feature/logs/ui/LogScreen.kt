@@ -61,10 +61,12 @@ private fun LogContent(
     onCopy: (String) -> Unit,
     onReturnToSettings: () -> Unit
 ) {
+    val logsStrings = WteTheme.strings.logs
+
     Scaffold(
         topBar = {
             WteTopBar(
-                title = "日志",
+                title = logsStrings.title,
                 onClickReturn = onReturnToSettings
             )
         }
@@ -79,8 +81,8 @@ private fun LogContent(
             when (logState) {
                 ReadState.Loading -> CircularProgressIndicator()
                 is ReadState.Error -> WteErrorPanel(
-                    message = "日志读取失败，请刷新重试",
-                    retryText = "刷新",
+                    message = logsStrings.loadError,
+                    retryText = logsStrings.refresh,
                     retry = onRefresh
                 )
                 is ReadState.Success -> LogDetails(
@@ -101,10 +103,12 @@ private fun LogDetails(
     onCopy: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val logsStrings = WteTheme.strings.logs
+
     if (snapshot.files.isEmpty()) {
         Box(modifier = modifier, contentAlignment = Alignment.Center) {
             Text(
-                text = "暂无日志",
+                text = logsStrings.empty,
                 style = MaterialTheme.typography.bodyLarge
             )
         }
@@ -137,7 +141,10 @@ private fun LogDetails(
 
         val selectedFile = snapshot.files.find { it.name == snapshot.selectedFileName }
         Text(
-            text = "${snapshot.selectedFileName} · ${selectedFile?.sizeBytes ?: 0} 字节",
+            text = logsStrings.fileMeta(
+                fileName = snapshot.selectedFileName.orEmpty(),
+                sizeBytes = selectedFile?.sizeBytes ?: 0
+            ),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -147,7 +154,7 @@ private fun LogDetails(
                 modifier = Modifier.fillMaxWidth().weight(1f),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "此文件暂无日志", style = MaterialTheme.typography.bodyLarge)
+                Text(text = logsStrings.emptyFile, style = MaterialTheme.typography.bodyLarge)
             }
         } else {
             key(snapshot.selectedFileName) {
