@@ -89,17 +89,18 @@ fun MainBottomBar(
     modifier: Modifier = Modifier,
     onDestinationSelected: (MainDestination) -> Unit
 ) {
+    val appStrings = WteTheme.strings.app
 
     val items = listOf(
         MainBottomBarItem(
-            label = "首页",
+            label = appStrings.homeTab,
             selected = mainDestination == MainDestination.HOME,
             filledVector = MaterialIcons.Filled.Home,
             outlinedVector = MaterialIcons.Outlined.Home,
             destination = MainDestination.HOME
         ),
         MainBottomBarItem(
-            label = "设置",
+            label = appStrings.settingsTab,
             selected = mainDestination == MainDestination.SETTINGS,
             filledVector = MaterialIcons.Filled.Settings,
             outlinedVector = MaterialIcons.Outlined.Settings,
