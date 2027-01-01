@@ -87,6 +87,21 @@ object WteEnglishStrings : WteStrings {
     }
     override val websites = object : WebsitesStrings { }
     override val logs = object : LogsStrings { }
-    override val settings = object : SettingsStrings { }
+    override val settings = object : SettingsStrings {
+        override val themeTitle = "Theme"
+        override val themeSubtitle = "Choose the theme mode for What To Eat"
+        override val themeSystemTitle = "Follow System"
+        override val themeSystemDescription = "Switch automatically based on device appearance"
+        override val themeLightTitle = "Light Mode"
+        override val themeLightDescription = "Always use the light theme"
+        override val themeDarkTitle = "Dark Mode"
+        override val themeDarkDescription = "Always use the dark theme"
+        override val themeUnavailable = "Theme settings are unavailable"
+        override val appInfoTitle = "App Info"
+        override val aboutTitle = "About"
+        override fun version(versionName: String) = "Version: $versionName"
+        override val viewLogsTitle = "View Logs"
+        override val viewLogsSubtitle = "View error logs saved on this device"
+    }
     override val other = object : OtherStrings { }
 }

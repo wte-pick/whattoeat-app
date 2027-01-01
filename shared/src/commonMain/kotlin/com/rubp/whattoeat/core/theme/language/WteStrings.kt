@@ -112,7 +112,20 @@ interface LogsStrings {
 }
 
 interface SettingsStrings {
-
+    val themeTitle: String
+    val themeSubtitle: String
+    val themeSystemTitle: String
+    val themeSystemDescription: String
+    val themeLightTitle: String
+    val themeLightDescription: String
+    val themeDarkTitle: String
+    val themeDarkDescription: String
+    val themeUnavailable: String
+    val appInfoTitle: String
+    val aboutTitle: String
+    fun version(versionName: String): String
+    val viewLogsTitle: String
+    val viewLogsSubtitle: String
 }
 
 interface OtherStrings {

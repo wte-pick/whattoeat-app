@@ -87,6 +87,21 @@ object WteChineseStrings : WteStrings {
     }
     override val websites = object : WebsitesStrings { }
     override val logs = object : LogsStrings { }
-    override val settings = object : SettingsStrings { }
+    override val settings = object : SettingsStrings {
+        override val themeTitle = "主题设置"
+        override val themeSubtitle = "选择 What To Eat 的主题模式"
+        override val themeSystemTitle = "跟随系统"
+        override val themeSystemDescription = "根据设备外观自动切换"
+        override val themeLightTitle = "浅色模式"
+        override val themeLightDescription = "始终使用浅色主题"
+        override val themeDarkTitle = "深色模式"
+        override val themeDarkDescription = "始终使用深色主题"
+        override val themeUnavailable = "主题设置不可用"
+        override val appInfoTitle = "软件信息"
+        override val aboutTitle = "关于本程序"
+        override fun version(versionName: String) = "版本号：$versionName"
+        override val viewLogsTitle = "查看日志"
+        override val viewLogsSubtitle = "查看本机保存的错误日志"
+    }
     override val other = object : OtherStrings { }
 }
