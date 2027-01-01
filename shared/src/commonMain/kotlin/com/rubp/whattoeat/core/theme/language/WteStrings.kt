@@ -104,7 +104,23 @@ interface FoodStrings {
 }
 
 interface WebsitesStrings {
-
+    val title: String
+    val ehallTitle: String
+    val ehallSubtitle: String
+    val electricityTitle: String
+    val electricitySubtitle: String
+    val laborEducationTitle: String
+    val laborEducationSubtitle: String
+    val cetTitle: String
+    val cetSubtitle: String
+    val courseSelectionTitle: String
+    val courseSelectionSubtitle: String
+    val socialPracticeTitle: String
+    val socialPracticeSubtitle: String
+    val bilibiliTitle: String
+    val bilibiliSubtitle: String
+    val ipCheckTitle: String
+    val ipCheckSubtitle: String
 }
 
 interface LogsStrings {

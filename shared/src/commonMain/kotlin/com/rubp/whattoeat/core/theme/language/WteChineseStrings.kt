@@ -85,7 +85,25 @@ object WteChineseStrings : WteStrings {
             override val weight = "权重"
         }
     }
-    override val websites = object : WebsitesStrings { }
+    override val websites = object : WebsitesStrings {
+        override val title = "实用网站"
+        override val ehallTitle = "一站式服务大厅"
+        override val ehallSubtitle = "泥电一站式服务大厅..."
+        override val electricityTitle = "电费网站"
+        override val electricitySubtitle = "Queen提供的电费网站"
+        override val laborEducationTitle = "劳动教育查询"
+        override val laborEducationSubtitle = "查看劳动教育学时是否已满"
+        override val cetTitle = "四六级"
+        override val cetSubtitle = "会赢的"
+        override val courseSelectionTitle = "选课"
+        override val courseSelectionSubtitle = "别睡了，该起床抢课了"
+        override val socialPracticeTitle = "社会实践项目查询"
+        override val socialPracticeSubtitle = "看看自己社会实践做了几个？"
+        override val bilibiliTitle = "Bilibili"
+        override val bilibiliSubtitle = "甚至B站"
+        override val ipCheckTitle = "IP纯净度测试"
+        override val ipCheckSubtitle = "测测你的IP是否干净"
+    }
     override val logs = object : LogsStrings {
         override val title = "日志"
         override val loadError = "日志读取失败，请刷新重试"

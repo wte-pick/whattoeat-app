@@ -85,7 +85,25 @@ object WteEnglishStrings : WteStrings {
             override val weight = "Weight"
         }
     }
-    override val websites = object : WebsitesStrings { }
+    override val websites = object : WebsitesStrings {
+        override val title = "Useful Websites"
+        override val ehallTitle = "One-Stop Service Hall"
+        override val ehallSubtitle = "Xidian's one-stop service portal..."
+        override val electricityTitle = "Electricity Bill"
+        override val electricitySubtitle = "Electricity portal shared by Queen"
+        override val laborEducationTitle = "Labor Education"
+        override val laborEducationSubtitle = "Check your labor education credit hours"
+        override val cetTitle = "CET-4 / CET-6"
+        override val cetSubtitle = "Nah, I'd win"
+        override val courseSelectionTitle = "Course Registration"
+        override val courseSelectionSubtitle = "Wake up, time to grab your courses"
+        override val socialPracticeTitle = "Social Practice"
+        override val socialPracticeSubtitle = "See how many social practice projects you've done?"
+        override val bilibiliTitle = "Bilibili"
+        override val bilibiliSubtitle = "Even Bilibili"
+        override val ipCheckTitle = "IP Purity Check"
+        override val ipCheckSubtitle = "Check how clean your IP address is"
+    }
     override val logs = object : LogsStrings {
         override val title = "Logs"
         override val loadError = "Failed to load logs. Please refresh and try again."
