@@ -22,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.async.UiTaskRunner
 import com.rubp.whattoeat.core.ui.components.WteTopBar
 import com.rubp.whattoeat.core.ui.components.button.WteCardButton
@@ -66,11 +67,13 @@ private fun PracticalWebsiteContent(
     onReturnToHome: () -> Unit,
     onOpenWebsite: (String) -> Unit
 ){
+    val websitesStrings = WteTheme.strings.websites
+
     Scaffold(
         topBar = {
             WteTopBar(
                 onClickReturn = onReturnToHome,
-                title = "实用网站"
+                title = websitesStrings.title
             )
         }
     ) { paddingValues ->
@@ -91,8 +94,8 @@ private fun PracticalWebsiteContent(
         ){
             items(practicalWebsites) { item ->
                 WteCardButton(
-                    title = item.title,
-                    subtitle = item.subtitle,
+                    title = item.title(websitesStrings),
+                    subtitle = item.subtitle(websitesStrings),
                     modifier = modifier,
                     icon = {
                         when (val src = item.iconSource) {
