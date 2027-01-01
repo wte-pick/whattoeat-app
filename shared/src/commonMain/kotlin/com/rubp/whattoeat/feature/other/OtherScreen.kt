@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import whattoeat.shared.generated.resources.Res
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.WteTopBar
 import whattoeat.shared.generated.resources.moba
 
@@ -33,11 +34,13 @@ import whattoeat.shared.generated.resources.moba
 fun OtherScreen (
     onReturnToHome: () -> Unit
 ){
+    val otherStrings = WteTheme.strings.other
+
     Scaffold(
         topBar = {
             WteTopBar(
                 onClickReturn = onReturnToHome,
-                title = "其他"
+                title = otherStrings.title
             )
         }
     ) { paddingValues ->
@@ -50,12 +53,13 @@ fun OtherScreen (
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             var cnt by remember { mutableStateOf(0) }
-            var text by remember { mutableStateOf("这里什么都没有") }
-
-            if(cnt in 5..<10) text = "为何你还在点击"
-            else if(cnt < 15) text = "真什么都没有"
-            else if(cnt < 25) text = "已经到头了，确实什么都没有"
-            else text = "你赢了，必须moba！"
+            val text = when {
+                cnt < 5 -> otherStrings.nothingHere
+                cnt < 10 -> otherStrings.whyStillClicking
+                cnt < 15 -> otherStrings.reallyNothing
+                cnt < 25 -> otherStrings.reachedTheEnd
+                else -> otherStrings.youWin
+            }
 
 
             Text(
@@ -65,7 +69,7 @@ fun OtherScreen (
 
 
             ElegantButton(
-                text = "这是什么？"
+                text = otherStrings.mysteryButton
             ) {
                 ++cnt
             }
