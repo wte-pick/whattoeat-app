@@ -30,33 +30,13 @@ import com.composables.icons.materialicons.filled.Light_mode
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
 
 private data class ThemeModeOption(
     val mode: ThemeMode,
     val title: String,
     val description: String,
     val icon: ImageVector
-)
-
-private val themeModeOptions = listOf(
-    ThemeModeOption(
-        mode = ThemeMode.SYSTEM,
-        title = "跟随系统",
-        description = "根据设备外观自动切换",
-        icon = MaterialIcons.Filled.Brightness_auto
-    ),
-    ThemeModeOption(
-        mode = ThemeMode.LIGHT,
-        title = "浅色模式",
-        description = "始终使用浅色主题",
-        icon = MaterialIcons.Filled.Light_mode
-    ),
-    ThemeModeOption(
-        mode = ThemeMode.DARK,
-        title = "深色模式",
-        description = "始终使用深色主题",
-        icon = MaterialIcons.Filled.Dark_mode
-    )
 )
 
 /**
@@ -72,14 +52,35 @@ internal fun ThemeModeSettings(
     modifier: Modifier = Modifier,
     onThemeModeChange: (ThemeMode) -> Unit
 ) {
+    val settingsStrings = WteTheme.strings.settings
+    val themeModeOptions = listOf(
+        ThemeModeOption(
+            mode = ThemeMode.SYSTEM,
+            title = settingsStrings.themeSystemTitle,
+            description = settingsStrings.themeSystemDescription,
+            icon = MaterialIcons.Filled.Brightness_auto
+        ),
+        ThemeModeOption(
+            mode = ThemeMode.LIGHT,
+            title = settingsStrings.themeLightTitle,
+            description = settingsStrings.themeLightDescription,
+            icon = MaterialIcons.Filled.Light_mode
+        ),
+        ThemeModeOption(
+            mode = ThemeMode.DARK,
+            title = settingsStrings.themeDarkTitle,
+            description = settingsStrings.themeDarkDescription,
+            icon = MaterialIcons.Filled.Dark_mode
+        )
+    )
 
     WtePaperCard(modifier = modifier){
         Text(
-            text = "主题设置",
+            text = settingsStrings.themeTitle,
             style = MaterialTheme.typography.titleMedium
         )
         Text(
-            text = "选择 What To Eat 的主题模式",
+            text = settingsStrings.themeSubtitle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodyLarge
         )

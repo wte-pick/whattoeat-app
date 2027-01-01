@@ -29,6 +29,7 @@ import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
 import com.rubp.whattoeat.core.ui.icons.GitHubIcon
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.feature.settings.viewmodel.SettingsViewModel
 
 
@@ -94,18 +95,19 @@ private fun AppInfo(
     modifier: Modifier = Modifier
 ){
     val uriHandler = LocalUriHandler.current
+    val settingsStrings = WteTheme.strings.settings
 
     WtePaperCard(
         modifier = modifier
     ){
         Text(
-            text = "软件信息",
+            text = settingsStrings.appInfoTitle,
             style = MaterialTheme.typography.titleMedium
         )
         WteCardButton(
-            title = "关于本程序",
+            title = settingsStrings.aboutTitle,
             modifier = Modifier.fillMaxWidth(),
-            subtitle = "版本号：${BuildKonfig.VERSION_NAME}",
+            subtitle = settingsStrings.version(BuildKonfig.VERSION_NAME),
             icon = {
                 Icon(
                     imageVector = GitHubIcon,
@@ -117,9 +119,9 @@ private fun AppInfo(
             uriHandler.openUri("https://github.com/wte-pick/whattoeat-app")
         }
         WteCardButton(
-            title = "查看日志",
+            title = settingsStrings.viewLogsTitle,
             modifier = Modifier.fillMaxWidth(),
-            subtitle = "查看本机保存的错误日志",
+            subtitle = settingsStrings.viewLogsSubtitle,
             icon = {
                 Icon(
                     imageVector = MaterialIcons.Filled.Description,
