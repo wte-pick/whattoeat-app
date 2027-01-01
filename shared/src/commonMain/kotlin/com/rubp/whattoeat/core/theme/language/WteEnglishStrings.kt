@@ -132,5 +132,13 @@ object WteEnglishStrings : WteStrings {
         override val viewLogsTitle = "View Logs"
         override val viewLogsSubtitle = "View error logs saved on this device"
     }
-    override val other = object : OtherStrings { }
+    override val other = object : OtherStrings {
+        override val title = "Other"
+        override val nothingHere = "Nothing here"
+        override val whyStillClicking = "Why are you still tapping?"
+        override val reallyNothing = "There's really nothing here"
+        override val reachedTheEnd = "That's the end, really nothing here"
+        override val youWin = "You win, I bow down to you!"
+        override val mysteryButton = "What is this?"
+    }
 }

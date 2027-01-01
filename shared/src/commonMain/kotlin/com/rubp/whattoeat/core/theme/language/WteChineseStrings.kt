@@ -131,5 +131,13 @@ object WteChineseStrings : WteStrings {
         override val viewLogsTitle = "查看日志"
         override val viewLogsSubtitle = "查看本机保存的错误日志"
     }
-    override val other = object : OtherStrings { }
+    override val other = object : OtherStrings {
+        override val title = "其他"
+        override val nothingHere = "这里什么都没有"
+        override val whyStillClicking = "为何你还在点击"
+        override val reallyNothing = "真什么都没有"
+        override val reachedTheEnd = "已经到头了，确实什么都没有"
+        override val youWin = "你赢了，必须moba！"
+        override val mysteryButton = "这是什么？"
+    }
 }

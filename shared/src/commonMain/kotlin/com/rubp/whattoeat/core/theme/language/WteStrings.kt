@@ -153,5 +153,11 @@ interface SettingsStrings {
 }
 
 interface OtherStrings {
-
+    val title: String
+    val nothingHere: String
+    val whyStillClicking: String
+    val reallyNothing: String
+    val reachedTheEnd: String
+    val youWin: String
+    val mysteryButton: String
 }
