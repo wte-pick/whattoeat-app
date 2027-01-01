@@ -30,7 +30,61 @@ object WteChineseStrings : WteStrings {
         override val otherTitle = "其他"
         override val otherSubtitle = "查看其他功能"
     }
-    override val food = object : FoodStrings { }
+    override val food = object : FoodStrings {
+        override val deleteFoodSuccess = "删除成功"
+        override val ignoreChosenFoodSuccess = "已忽略当前选择食物"
+        override val recoverAllSuccess = "已恢复所有被忽略的食物"
+        override val clearSelectionSuccess = "已清除当前选择"
+        override val exportTableSuccess = "已导出json至剪贴板"
+        override val importTableSuccess = "已导入表格"
+        override val deleteTableSuccess = "已删除表格"
+        override val foodNotFound = "该食物已不存在"
+        override val foodTableNotFound = "该表格已不存在"
+        override val invalidFoodTableJson = "json格式错误"
+        override val noClipboardTableData = "未获取到表格数据"
+        override val noFoodSelected = "请先选择一个食物"
+        override val noTableSelected = "请先选择一个表格"
+
+        override val choose = object : FoodStrings.FoodChooseStrings {
+            override val title = "选择食物"
+            override val loading = "正在读取清单…"
+            override val error = "清单加载失败，请稍后重试"
+            override val noTableSelected = "请先选择一个表格"
+            override val noAvailableFood = "没有可供选择的食物！"
+            override val idle = "点击查询今天吃什么"
+            override val query = "查询"
+            override val clear = "清除"
+            override val ignore = "忽略"
+            override val recoverAll = "恢复全部"
+            override val edit = "编辑"
+        }
+        override val edit = object : FoodStrings.FoodEditStrings {
+            override val title = "编辑清单"
+            override val createTable = "新建表格"
+            override val createTableLabel = "表格名称"
+            override val renameTable = "重命名表格"
+            override val renameTableLabel = "新的表格名称"
+            override val deleteTable = "删除表格"
+            override val deleteTableMessage = "确认删除？"
+            override val importTable = "导入表格"
+            override val exportTable = "导出表格"
+            override val deleteFood = "删除食物"
+            override val deleteFoodMessage = "确认删除？"
+            override val editFoodNameHint = "请输入名称"
+            override val editFoodWeightError = "请输入有效数字"
+            override val help = "帮助"
+            override val helpSelectionMessage = "参选：点击星星可以开关是否选择该食物，未被选择的食物不会进入随机选择列表"
+            override val helpDeleteFoodMessage = "删除食物：对食物卡片向左滑动可以看到删除按钮"
+            override val helpImportAndExportTableMessage = "导入导出表格：导出表格时，会将内容复制到手机剪贴板上；导入表格时，会从手机剪贴板获取内容（因此您需要确保已经复制了别人发送给您的表格，才能正确导入）"
+            override val helpConfirm = "知道了"
+            override val addFood = "添加新菜品"
+            override val save = "保存"
+            override val marked = "参选"
+            override val selection = "参选"
+            override val name = "名称"
+            override val weight = "权重"
+        }
+    }
     override val websites = object : WebsitesStrings { }
     override val logs = object : LogsStrings { }
     override val settings = object : SettingsStrings { }

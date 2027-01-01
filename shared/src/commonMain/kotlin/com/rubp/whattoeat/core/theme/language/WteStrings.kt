@@ -45,7 +45,62 @@ interface HomeStrings {
 }
 
 interface FoodStrings {
+    val choose: FoodChooseStrings
+    val edit: FoodEditStrings
 
+    val deleteFoodSuccess: String
+    val ignoreChosenFoodSuccess: String
+    val recoverAllSuccess: String
+    val clearSelectionSuccess: String
+    val exportTableSuccess: String
+    val importTableSuccess: String
+    val deleteTableSuccess: String
+    val foodNotFound: String
+    val foodTableNotFound: String
+    val invalidFoodTableJson: String
+    val noClipboardTableData: String
+    val noFoodSelected: String
+    val noTableSelected: String
+
+    interface FoodChooseStrings {
+        val title: String
+        val loading: String
+        val error: String
+        val noTableSelected: String
+        val noAvailableFood: String
+        val idle: String
+        val query: String
+        val clear: String
+        val ignore: String
+        val recoverAll: String
+        val edit: String
+    }
+    interface FoodEditStrings {
+        val title: String
+        val createTable: String
+        val createTableLabel: String
+        val renameTable: String
+        val renameTableLabel: String
+        val deleteTable: String
+        val deleteTableMessage: String
+        val importTable: String
+        val exportTable: String
+        val deleteFood: String
+        val deleteFoodMessage: String
+        val editFoodNameHint: String
+        val editFoodWeightError: String
+        val help: String
+        val helpSelectionMessage: String
+        val helpDeleteFoodMessage: String
+        val helpImportAndExportTableMessage: String
+        val helpConfirm: String
+        val addFood: String
+        val save: String
+        val marked: String
+        val selection: String
+        val name: String
+        val weight: String
+    }
 }
 
 interface WebsitesStrings {
