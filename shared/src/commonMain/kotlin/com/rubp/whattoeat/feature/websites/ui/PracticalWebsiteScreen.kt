@@ -4,7 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,9 +25,10 @@ import com.rubp.whattoeat.app.logging.DeduplicatingExceptionLogRecorder
 import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.async.UiTaskRunner
 import com.rubp.whattoeat.core.ui.components.WteTopBar
-import com.rubp.whattoeat.core.ui.components.button.WteCardButton
+import com.rubp.whattoeat.core.ui.components.card.WtePaperItem
 import androidx.compose.foundation.lazy.items
 import com.rubp.whattoeat.core.ui.feedback.LocalUiFeedback
+import com.rubp.whattoeat.core.ui.icons.WteNavigationArrow
 import com.rubp.whattoeat.feature.websites.model.practicalWebsites
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -80,7 +81,7 @@ private fun PracticalWebsiteContent(
 
         val modifier = Modifier
             .fillMaxWidth()
-            .height(75.dp)
+            .heightIn(min = 75.dp)
         val iconModifier = Modifier.size(36.dp)
 
         LazyColumn(
@@ -93,11 +94,11 @@ private fun PracticalWebsiteContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ){
             items(practicalWebsites) { item ->
-                WteCardButton(
+                WtePaperItem(
                     title = item.title(websitesStrings),
                     subtitle = item.subtitle(websitesStrings),
                     modifier = modifier,
-                    icon = {
+                    leadingContent = {
                         when (val src = item.iconSource) {
                             is ImageVector -> Icon(
                                 imageVector = src,
@@ -110,7 +111,8 @@ private fun PracticalWebsiteContent(
                                 modifier = iconModifier
                             )
                         }
-                    }
+                    },
+                    trailingContent = { WteNavigationArrow() }
                 ){
                     onOpenWebsite(item.url)
                 }

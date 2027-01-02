@@ -24,9 +24,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.rubp.whattoeat.app.ui.MainBottomBarSpacer
-import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
+import com.rubp.whattoeat.core.ui.components.card.WtePaperItem
+import com.rubp.whattoeat.core.ui.icons.WteNavigationArrow
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.theme.WteTheme
 import org.jetbrains.compose.resources.painterResource
@@ -138,24 +139,27 @@ private fun SecondaryActionsCard(
             .widthIn(max = 600.dp)
             .fillMaxWidth()
     ) {
-        WteCardButton(
+        WtePaperItem(
             title = homeStrings.practicalWebsitesTitle,
             subtitle = homeStrings.practicalWebsitesSubtitle,
             modifier = Modifier.fillMaxWidth(),
+            trailingContent = { WteNavigationArrow() },
             onClick = onNavigateToPracticalWebsite
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
-        WteCardButton(
+        WtePaperItem(
             title = homeStrings.speedTestTitle,
             subtitle = homeStrings.speedTestSubtitle,
             modifier = Modifier.fillMaxWidth(),
+            trailingContent = { WteNavigationArrow() },
             onClick = onOpenSpeedTest
         )
         HorizontalDivider(color = WteTheme.extendedColors.paperInnerLine)
-        WteCardButton(
+        WtePaperItem(
             title = homeStrings.otherTitle,
             subtitle = homeStrings.otherSubtitle,
             modifier = Modifier.fillMaxWidth(),
+            trailingContent = { WteNavigationArrow() },
             onClick = onNavigateToOther
         )
     }

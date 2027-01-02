@@ -29,10 +29,10 @@ import com.composables.icons.materialicons.filled.Clear
 import com.composables.icons.materialicons.filled.Clear_all
 import com.composables.icons.materialicons.filled.Edit
 import com.rubp.whattoeat.core.ui.components.WteTopBar
-import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.button.WteCircleIconButton
 import com.rubp.whattoeat.core.ui.components.button.WtePrimaryButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
+import com.rubp.whattoeat.core.ui.components.card.WtePaperItem
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.theme.WteTheme
 import com.rubp.whattoeat.core.ui.components.state.WteErrorPanel
@@ -150,30 +150,30 @@ private fun FoodChooseContent(
                         modifier = modifier,
                         onClick = onClickRandomFood
                     )
-                    WteCardButton(
-                        text = foodChooseStrings.clear,
+                    WtePaperItem(
+                        title = foodChooseStrings.clear,
                         modifier = modifier,
-                        icon = {
+                        leadingContent = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear,
                                 contentDescription = null
                             )
                         }
                     ) { onClickClear() }
-                    WteCardButton(
-                        text = foodChooseStrings.ignore,
+                    WtePaperItem(
+                        title = foodChooseStrings.ignore,
                         modifier = modifier,
-                        icon = {
+                        leadingContent = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Block,
                                 contentDescription = null
                             )
                         }
                     ) { onClickIgnore() }
-                    WteCardButton(
-                        text = foodChooseStrings.restoreAll,
+                    WtePaperItem(
+                        title = foodChooseStrings.restoreAll,
                         modifier = modifier,
-                        icon = {
+                        leadingContent = {
                             Icon(
                                 imageVector = MaterialIcons.Filled.Clear_all,
                                 contentDescription = null

@@ -24,9 +24,10 @@ import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Description
 import com.rubp.whattoeat.BuildKonfig
 import com.rubp.whattoeat.app.ui.MainBottomBarSpacer
-import com.rubp.whattoeat.core.ui.components.button.WteCardButton
 import com.rubp.whattoeat.core.ui.components.card.WtePaperCard
+import com.rubp.whattoeat.core.ui.components.card.WtePaperItem
 import com.rubp.whattoeat.core.ui.icons.GitHubIcon
+import com.rubp.whattoeat.core.ui.icons.WteNavigationArrow
 import com.rubp.whattoeat.core.theme.ThemeMode
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.theme.WteTheme
@@ -104,31 +105,33 @@ private fun AppInfo(
             text = settingsStrings.appInfoTitle,
             style = MaterialTheme.typography.titleMedium
         )
-        WteCardButton(
+        WtePaperItem(
             title = settingsStrings.aboutTitle,
             modifier = Modifier.fillMaxWidth(),
             subtitle = settingsStrings.version(BuildKonfig.VERSION_NAME),
-            icon = {
+            leadingContent = {
                 Icon(
                     imageVector = GitHubIcon,
                     contentDescription = null,
                     modifier = Modifier.size(36.dp)
                 )
-            }
+            },
+            trailingContent = { WteNavigationArrow() }
         ){
             uriHandler.openUri("https://github.com/wte-pick/whattoeat-app")
         }
-        WteCardButton(
+        WtePaperItem(
             title = settingsStrings.viewLogsTitle,
             modifier = Modifier.fillMaxWidth(),
             subtitle = settingsStrings.viewLogsSubtitle,
-            icon = {
+            leadingContent = {
                 Icon(
                     imageVector = MaterialIcons.Filled.Description,
                     contentDescription = null,
                     modifier = Modifier.size(36.dp)
                 )
             },
+            trailingContent = { WteNavigationArrow() },
             onClick = onNavigateToLogs
         )
     }
