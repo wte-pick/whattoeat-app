@@ -7,20 +7,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.absoluteOffset
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.composables.icons.materialicons.MaterialIcons
+import com.composables.icons.materialicons.filled.Home
+import com.composables.icons.materialicons.filled.More
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
 import com.rubp.whattoeat.core.theme.WteTheme
 
@@ -54,7 +53,7 @@ fun WtePaperCard(
         )
 
         Surface(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier,
             color = WteTheme.extendedColors.paper,
             contentColor = MaterialTheme.colorScheme.onSurface,
             shape = RoundedCornerShape(20.dp),
@@ -78,16 +77,27 @@ fun WtePaperCard(
 @Composable
 private fun WtePaperCardPreview(){
     WhatToEatPreviewTheme{
-        WtePaperCard(
-            modifier = Modifier
-                .width(200.dp)
-                .height(120.dp)
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+        Surface {
+            WtePaperCard(
+                modifier = Modifier.padding(48.dp)
             ) {
-                Text("这是一段文字")
+                WtePaperItem(
+                    title = "主标题",
+                    subtitle = "这是一个副标题",
+                    modifier = Modifier.fillMaxWidth(),
+                    leadingContent = {
+                        Icon(
+                            imageVector = MaterialIcons.Filled.Home,
+                            contentDescription = null
+                        )
+                    },
+                    trailingContent = {
+                        Icon(
+                            imageVector = MaterialIcons.Filled.More,
+                            contentDescription = null
+                        )
+                    }
+                )
             }
         }
     }
