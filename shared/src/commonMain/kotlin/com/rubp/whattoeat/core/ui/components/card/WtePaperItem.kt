@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialicons.MaterialIcons
@@ -39,6 +40,7 @@ fun WtePaperItem(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
+                modifier = Modifier.weight(1f, fill = false),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -71,12 +73,14 @@ fun WtePaperItem(
         Surface(
             modifier = modifier.defaultMinSize(minHeight = 48.dp),
             shape = RoundedCornerShape(12.dp),
+            color = Color.Transparent,
             content = content
         )
     } else {
         Surface(
             modifier = modifier.defaultMinSize(minHeight = 48.dp),
             shape = RoundedCornerShape(12.dp),
+            color = Color.Transparent,
             onClick = onClick,
             content = content
         )
