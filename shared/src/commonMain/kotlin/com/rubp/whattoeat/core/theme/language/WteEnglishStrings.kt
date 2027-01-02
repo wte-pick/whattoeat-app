@@ -18,6 +18,7 @@ object WteEnglishStrings : WteStrings {
         override val back = "Back"
         override val more = "More"
         override val dismissSnackbar = "Dismiss"
+        override val menu = "Menu"
     }
     override val home = object : HomeStrings {
         override val foodChooseTitle = "What to Eat Today"

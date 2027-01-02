@@ -30,6 +30,7 @@ interface CoreStrings {
     val back: String
     val more: String
     val dismissSnackbar: String
+    val menu: String
 }
 
 interface HomeStrings {

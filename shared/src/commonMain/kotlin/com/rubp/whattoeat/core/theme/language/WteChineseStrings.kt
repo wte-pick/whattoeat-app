@@ -18,6 +18,7 @@ object WteChineseStrings : WteStrings {
         override val back = "返回"
         override val more = "更多"
         override val dismissSnackbar = "关闭提示"
+        override val menu = "菜单"
     }
     override val home = object : HomeStrings {
         override val foodChooseTitle = "今天吃什么"
