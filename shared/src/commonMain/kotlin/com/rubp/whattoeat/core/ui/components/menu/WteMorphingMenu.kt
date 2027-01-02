@@ -4,10 +4,15 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -54,21 +59,25 @@ private const val MENU_ALPHA_END = 1f
  * @param expanded 菜单是否展开。
  * @param onExpandedChange 展开状态变更回调，点击菜单外部或按返回键时会触发关闭请求。
  * @param modifier 锚点容器的布局与尺寸修饰。
+ * @param verticalArrangement [menu] 菜单的垂直排列
+ * @param horizontalAlignment [menu] 菜单的水平对齐
  * @param anchor 菜单锚点内容，默认显示上下双箭头。但并不具备可点击功能，交互需要由调用方自行控制。
- * @param menu [LazyListScope] 菜单列表内容
+ * @param menu 纵向布局菜单列表内容
  */
 @Composable
 fun WteMorphingMenu(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(4.dp), // 或 Arrangement.Top
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     anchor: @Composable () -> Unit = {
         Icon(
             imageVector = MaterialIcons.Filled.Unfold_more,
             contentDescription = WteTheme.strings.core.menu
         )
     },
-    menu: LazyListScope.() -> Unit
+    menu: @Composable ColumnScope.() -> Unit
 ) {
     var anchorSize by remember { mutableStateOf(IntSize.Zero) }
 
@@ -116,8 +125,11 @@ fun WteMorphingMenu(
                     content = {
                         WtePaperSurface {
                         }
-                        LazyColumn(
-                            modifier = Modifier.padding(8.dp),
+                        Column(
+                            modifier = Modifier
+                                .padding(8.dp)
+                                .width(IntrinsicSize.Max)
+                                .verticalScroll(rememberScrollState()),
                             content = menu
                         )
                     }
@@ -179,12 +191,8 @@ private fun WteMorphingMenuPreview() {
                             expanded = expanded,
                             onExpandedChange = { expanded = it }
                         ) {
-                            item {
-                                WtePaperItem(title = "简体中文")
-                            }
-                            item {
-                                WtePaperItem(title = "英文")
-                            }
+                            WtePaperItem(title = "简体中文")
+                            WtePaperItem(title = "英文")
                         }
                     }
                 ) {
