@@ -21,8 +21,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Home
-import com.composables.icons.materialicons.filled.More
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.ui.icons.WteNavigationArrow
 
 @Composable
 fun WtePaperItem(
@@ -105,12 +105,7 @@ private fun WtePaperItemPreview() {
                             contentDescription = null
                         )
                     },
-                    trailingContent = {
-                        Icon(
-                            imageVector = MaterialIcons.Filled.More,
-                            contentDescription = null
-                        )
-                    }
+                    trailingContent = { WteNavigationArrow() }
                 )
             }
         }
@@ -135,12 +130,7 @@ private fun WtePaperItemClickedPreview() {
                             contentDescription = null
                         )
                     },
-                    trailingContent = {
-                        Icon(
-                            imageVector = MaterialIcons.Filled.More,
-                            contentDescription = null
-                        )
-                    }
+                    trailingContent = { WteNavigationArrow() }
                 ) {
                 }
             }

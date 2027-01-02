@@ -14,8 +14,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialicons.MaterialIcons
 import com.composables.icons.materialicons.filled.Home
-import com.composables.icons.materialicons.filled.More
 import com.rubp.whattoeat.core.theme.WhatToEatPreviewTheme
+import com.rubp.whattoeat.core.ui.icons.WteNavigationArrow
 
 /**
  * 纸感卡片容器：`Column` 纵向布局与 `16.dp` 内边距
@@ -55,12 +55,7 @@ private fun WtePaperCardPreview(){
                             contentDescription = null
                         )
                     },
-                    trailingContent = {
-                        Icon(
-                            imageVector = MaterialIcons.Filled.More,
-                            contentDescription = null
-                        )
-                    }
+                    trailingContent = { WteNavigationArrow() }
                 )
             }
         }
